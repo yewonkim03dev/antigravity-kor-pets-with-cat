@@ -1,0 +1,591 @@
+diff --git a/app/AntigravityPet.swift b/app/AntigravityPet.swift
+index 9e3a539..2a22f48 100644
+--- a/app/AntigravityPet.swift
++++ b/app/AntigravityPet.swift
+@@ -98,6 +98,7 @@ struct ConvState {
+     let conversationId: String
+     var state: String
+     var message: String
++    var messageEn: String = ""
+     var title: String
+     var updatedAt: Date
+ }
+@@ -130,92 +131,232 @@ final class I18n {
+         "flutter-dash": ("Flutter Dash", "Official Google Flutter & Dart blue bird mascot")
+     ]
+ 
++    static let twPetNames: [String: String] = [
++        "cyber-fox": "賽博狐",
++        "astro-bot": "宇航員",
++        "shadow-cat": "影貓",
++        "byte-ghost": "像素幽靈",
++        "shiba-dog": "柴犬",
++        "pixel-dragon": "像素龍",
++        "android-bugdroid": "Android 機器人",
++        "flutter-dash": "Flutter Dash"
++    ]
++
++    static func normalizeLocaleCode(_ raw: String) -> String {
++        let s = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().replacingOccurrences(of: "_", with: "-")
++        if s.isEmpty || s == "auto" { return "" }
++        if s == "zh-tw" || s == "zh-hk" || s == "zh-mo" || s.contains("hant") { return "zh-tw" }
++        if s == "zh" || s.hasPrefix("zh-") { return "zh" }
++        if s == "es-mx" || s == "es-419" { return "es-mx" }
++        if s == "es" || s.hasPrefix("es-") { return "es" }
++        for code in ["fr", "de", "ja", "ko", "hi", "th", "en"] {
++            if s == code || s.hasPrefix(code + "-") { return code }
++        }
++        return ""
++    }
++
+     static func detectAgyLocale() -> String {
+         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+         let agyDir = appSupport?.appendingPathComponent("Antigravity")
+         if let sp = agyDir?.appendingPathComponent("app_storage.json"),
+-           let raw = try? String(contentsOf: sp, encoding: .utf8) {
+-            if raw.range(of: "\"(?:locale|language)\"\\s*:\\s*\"zh", options: .regularExpression) != nil {
+-                return "zh"
+-            }
+-            if raw.range(of: "\"(?:locale|language)\"\\s*:\\s*\"en", options: .regularExpression) != nil {
+-                return "en"
+-            }
++           let raw = try? String(contentsOf: sp, encoding: .utf8),
++           let regex = try? NSRegularExpression(pattern: "\"(?:locale|language)\"\\s*:\\s*\"([^\"]+)\"", options: [.caseInsensitive]),
++           let match = regex.firstMatch(in: raw, range: NSRange(raw.startIndex..., in: raw)),
++           let range = Range(match.range(at: 1), in: raw) {
++            let det = normalizeLocaleCode(String(raw[range]))
++            if !det.isEmpty { return det }
+         }
+         if let lp = agyDir?.appendingPathComponent("localization-prefs.json"),
+            let raw = try? String(contentsOf: lp, encoding: .utf8) {
+             let low = raw.lowercased()
+-            if low.contains("\"usetw\":true") || low.contains("chinese") { return "zh" }
++            if low.contains("\"usetw\":true") { return "zh-tw" }
++            if low.contains("chinese") { return "zh" }
++            if low.contains("korean") { return "ko" }
++            if low.contains("japanese") { return "ja" }
+             if low.contains("english") { return "en" }
+         }
+-        if let first = Locale.preferredLanguages.first?.lowercased() {
+-            if first.hasPrefix("zh") { return "zh" }
+-            if first.hasPrefix("en") { return "en" }
++        if let first = Locale.preferredLanguages.first {
++            let det = normalizeLocaleCode(first)
++            if !det.isEmpty { return det }
+         }
+         return "en"
+     }
+ 
+     static func effectiveLanguage(config: PetConfig) -> String {
+-        let mode = config.Language.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+-        if mode == "en" || mode.hasPrefix("en-") { return "en" }
+-        if mode == "zh" || mode.hasPrefix("zh-") { return "zh" }
+-        let agy = config.AgyDetectedLocale.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+-        if agy.hasPrefix("en") { return "en" }
+-        if agy.hasPrefix("zh") { return "zh" }
++        let mode = normalizeLocaleCode(config.Language)
++        if !mode.isEmpty { return mode }
++        let agy = normalizeLocaleCode(config.AgyDetectedLocale)
++        if !agy.isEmpty { return agy }
+         let detected = detectAgyLocale()
+-        return detected.hasPrefix("zh") ? "zh" : "en"
++        return detected.isEmpty ? "en" : detected
++    }
++
++    // Order: zh, zh-tw, en, fr, de, ja, ko, hi, th, es, es-mx
++    static func langIndex(_ lang: String) -> Int {
++        switch lang {
++        case "zh": return 0
++        case "zh-tw": return 1
++        case "en": return 2
++        case "fr": return 3
++        case "de": return 4
++        case "ja": return 5
++        case "ko": return 6
++        case "hi": return 7
++        case "th": return 8
++        case "es": return 9
++        case "es-mx": return 10
++        default: return 2
++        }
++    }
++
++    static let bubbleI18n: [String: [String]] = [
++        "正在思考": ["正在思考", "正在思考", "Thinking", "Réflexion", "Denkt nach", "思考中", "생각 중", "सोच रहा है", "กำลังคิด", "Pensando", "Pensando"],
++        "整理回复中": ["整理回复中", "整理回覆中", "Processing results", "Finalisation", "Wird verarbeitet", "回答を整理中", "결과 정리 중", "परिणाम तैयार", "กำลังสรุปผล", "Procesando", "Procesando"],
++        "工作中": ["工作中", "工作中", "Working", "Au travail", "Arbeitet", "作業中", "작업 중", "काम जारी", "กำลังทำงาน", "Trabajando", "Trabajando"],
++        "运行中": ["运行中", "執行中", "Running", "En cours", "Aktiv", "実行中", "실행 중", "चल रहा है", "กำลังทำงาน", "Ejecutando", "Ejecutando"],
++        "空闲": ["空闲", "空閒", "Idle", "Inactif", "Inaktiv", "待機中", "대기 중", "निष्क्रिय", "พร้อมใช้งาน", "En reposo", "En reposo"],
++        "后台运行中": ["后台运行中", "背景執行中", "Running in background", "En arrière-plan", "Im Hintergrund", "バックグラウンド実行", "백그라운드 실행 중", "पृष्ठभूमि में सक्रिय", "ทำงานเบื้องหลัง", "En segundo plano", "En segundo plano"],
++        "后台任务已完成": ["后台任务已完成", "背景任務已完成", "Bg task done", "Tâche fond terminée", "Hintergrund fertig", "背景タスク完了", "백그라운드 완료", "पृष्ठभूमि पूर्ण", "งานเบื้องหลังเสร็จสิ้น", "Tarea fondo lista", "Tarea fondo lista"],
++        "后台任务出错": ["后台任务出错", "背景任務出錯", "Bg task failed", "Tâche fond échouée", "Hintergrund Fehler", "背景タスクエラー", "백그라운드 오류", "पृष्ठभूमि त्रुटि", "งานเบื้องหลังผิดพลาด", "Error tarea fondo", "Error tarea fondo"],
++        "工具出错": ["工具出错", "工具出錯", "Tool error", "Erreur outil", "Tool-Fehler", "ツールエラー", "도구 오류", "टूल त्रुटि", "เครื่องมือผิดพลาด", "Error herramienta", "Error herramienta"],
++        "ready.default": ["✓ 任务完成 · 点击打开", "✓ 任務完成 · 點擊開啟", "✓ Task Ready · Click", "✓ Terminé · Cliquer", "✓ Bereit · Klicken", "✓ 完了 · クリック", "✓ 완료 · 클릭", "✓ पूर्ण · क्लिक करें", "✓ เสร็จสิ้น · คลิก", "✓ Listo · Clic", "✓ Listo · Clic"],
++        "needsInput": ["需要你确认!", "需要你確認!", "Needs your input!", "Action requise !", "Eingabe nötig!", "確認が必要です!", "확인이 필요합니다!", "इनपुट आवश्यक!", "รอการยืนยัน!", "¡Requiere entrada!", "¡Requiere respuesta!"],
++        "blocked": ["工具出错 · 点击查看", "工具出錯 · 點擊查看", "Blocked · Click to view", "Bloqué · Cliquer", "Blockiert · Klicken", "ブロック · クリック", "차단됨 · 클릭", "अवरुद्ध · क्लिक करें", "ถูกบล็อก · คลิก", "Bloqueado · Clic", "Bloqueado · Clic"],
++        "taskError": ["任务出错 · 点击查看", "任務出錯 · 點擊查看", "Task error · Click to view", "Erreur · Cliquer", "Fehler · Klicken", "エラー · クリック", "오류 · 클릭", "त्रुटि · क्लिक करें", "ผิดพลาด · คลิก", "Error · Clic", "Error · Clic"],
++        "正在读文件": ["正在读文件", "正在讀檔案", "Reading file", "Lecture fichier", "Liest Datei", "ファイル読込中", "파일 읽는 중", "फ़ाइल पढ़ रहा है", "กำลังอ่านไฟล์", "Leyendo archivo", "Leyendo archivo"],
++        "正在写文件": ["正在写文件", "正在寫檔案", "Writing file", "Écriture fichier", "Schreibt Datei", "ファイル書込中", "파일 쓰는 중", "फ़ाइल लिख रहा है", "กำลังเขียนไฟล์", "Escribiendo", "Escribiendo"],
++        "正在改代码": ["正在改代码", "正在改程式碼", "Editing code", "Édition code", "Bearbeitet Code", "コード編集中", "코드 수정 중", "कोड संपादन", "กำลังแก้ไขโค้ด", "Editando código", "Editando código"],
++        "正在搜代码": ["正在搜代码", "正在搜程式碼", "Searching code", "Recherche code", "Sucht Code", "コード検索中", "코드 검색 중", "कोड खोज", "กำลังค้นหาโค้ด", "Buscando código", "Buscando código"],
++        "正在执行命令": ["正在执行命令", "正在執行命令", "Running command", "Exécution cmd", "Führt Befehl aus", "コマンド実行中", "명령 실행 중", "कमांड चला रहा है", "กำลังรันคำสั่ง", "Ejecutando cmd", "Ejecutando cmd"],
++        "正在跑测试": ["正在跑测试", "正在跑測試", "Running tests", "Exécution tests", "Führt Tests aus", "テスト実行中", "테스트 실행 중", "टेस्ट चला रहा है", "กำลังรันเทสต์", "Ejecutando tests", "Ejecutando pruebas"],
++        "正在构建项目": ["正在构建项目", "正在建置專案", "Building project", "Construction", "Erstellt Projekt", "ビルド中", "프로젝트 빌드 중", "प्रोजेक्ट बिल्ड", "กำลังบิลด์โปรเจกต์", "Compilando", "Compilando"],
++        "正在跑检查": ["正在跑检查", "正在跑檢查", "Running checks", "Vérification", "Prüft Projekt", "チェック実行中", "검사 실행 중", "जाँच चल रही है", "กำลังตรวจสอบ", "Verificando", "Verificando"],
++        "正在安装依赖": ["正在安装依赖", "正在安裝相依", "Installing deps", "Installation", "Installiert", "依存導入中", "의존성 설치 중", "इंस्टॉल कर रहा है", "กำลังติดตั้ง", "Instalando", "Instalando"],
++        "正在执行 Git": ["正在执行 Git", "正在執行 Git", "Running Git", "Exécution Git", "Führt Git aus", "Git 実行中", "Git 실행 중", "Git चला रहा है", "กำลังรัน Git", "Ejecutando Git", "Ejecutando Git"],
++        "正在找文件": ["正在找文件", "正在找檔案", "Finding files", "Recherche fichiers", "Sucht Dateien", "ファイル検索中", "파일 찾는 중", "फ़ाइल खोज", "กำลังหาไฟล์", "Buscando archivos", "Buscando archivos"],
++        "正在查资料": ["正在查资料", "正在查資料", "Searching web", "Recherche web", "Websuche", "Web 検索中", "웹 검색 중", "वेब खोज", "กำลังค้นเว็บ", "Buscando en web", "Buscando en web"],
++        "正在调度子代理": ["正在调度子代理", "正在調度子代理", "Running subagent", "Sous-agent", "Subagent aktiv", "サブエージェント", "서브에이전트", "सब-एजेंट", "กำลังเรียกซับเอเจนต์", "Subagente", "Subagente"],
++        "等待你回答": ["等待你回答", "等待你回答", "Waiting for answer", "En attente", "Wartet auf Antwort", "回答待ち", "답변 대기 중", "उत्तर की प्रतीक्षा", "รอคำตอบจากคุณ", "Esperando respuesta", "Esperando respuesta"],
++        "正在管理后台任务": ["正在管理后台任务", "正在管理背景任務", "Managing tasks", "Gestion tâches", "Aufgabenverw.", "タスク管理中", "작업 관리 중", "कार्य प्रबंधन", "กำลังจัดการงาน", "Gestionando tareas", "Gestionando tareas"],
++        "准备开始执行": ["准备开始执行", "準備開始執行", "Starting execution", "Démarrage", "Startet", "実行準備中", "실행 준비 중", "शुरू हो रहा है", "กำลังเริ่มทำงาน", "Iniciando", "Iniciando"],
++        "正在看屏幕": ["正在看屏幕", "正在看螢幕", "Viewing screen", "Capture écran", "Sieht Bildschirm", "画面確認中", "화면 보는 중", "स्क्रीन देख रहा है", "กำลังดูหน้าจอ", "Viendo pantalla", "Viendo pantalla"],
++        "正在切换应用": ["正在切换应用", "正在切換應用", "Switching app", "Changement app", "Wechselt App", "アプリ切替中", "앱 전환 중", "ऐप बदल रहा है", "กำลังสลับแอป", "Cambiando app", "Cambiando app"],
++        "正在操作桌面": ["正在操作桌面", "正在操作桌面", "Controlling desktop", "Contrôle bureau", "Steuert Desktop", "デスクトップ操作", "데스크톱 제어 중", "डेस्कटॉप नियंत्रण", "กำลังควบคุมหน้าจอ", "Controlando PC", "Controlando PC"],
++        "正在看代码结构": ["正在看代码结构", "正在看程式結構", "Scanning code", "Analyse structure", "Scannt Struktur", "構造スキャン中", "구조 스캔 중", "कोड स्कैन", "กำลังสแกนโค้ด", "Escaneando código", "Escaneando código"],
++        "正在分析代码": ["正在分析代码", "正在分析程式碼", "Analyzing code", "Analyse code", "Analysiert Code", "コード解析中", "코드 분석 중", "कोड विश्लेषण", "กำลังวิเคราะห์โค้ด", "Analizando código", "Analizando código"],
++        "正在检索上下文": ["正在检索上下文", "正在檢索上下文", "Searching context", "Recherche contexte", "Durchsucht Kontext", "文脈検索中", "컨텍스트 검색 중", "संदर्भ खोज", "กำลังค้นหาบริบท", "Buscando contexto", "Buscando contexto"],
++        "正在分析长文本": ["正在分析长文本", "正在分析長文本", "Analyzing context", "Analyse texte", "Analysiert Text", "長文解析中", "긴 텍스트 분석 중", "पाठ विश्लेषण", "กำลังวิเคราะห์ข้อความ", "Analizando texto", "Analizando texto"],
++        "正在更新桌宠": ["正在更新桌宠", "正在更新桌寵", "Updating pet", "Mise à jour", "Aktualisiert Pet", "ペット更新中", "펫 업데이트 중", "पेट अपडेट", "กำลังอัปเดตสัตว์เลี้ยง", "Actualizando", "Actualizando"],
++        "正在调用扩展工具": ["正在调用扩展工具", "正在呼叫擴充工具", "Running tool", "Exécution outil", "Führt Tool aus", "ツール実行中", "도구 실행 중", "टूल चला रहा है", "กำลังใช้เครื่องมือ", "Usando herramienta", "Usando herramienta"],
++        "正在执行工具": ["正在执行工具", "正在執行工具", "Running tool", "Exécution outil", "Führt Tool aus", "ツール実行中", "도구 실행 중", "टूल चला रहा है", "กำลังใช้เครื่องมือ", "Ejecutando tool", "Ejecutando tool"],
++        "prefix.read": ["正在读 ", "正在讀 ", "Reading ", "Lecture ", "Liest ", "読込中 ", "읽기 ", "पढ़ रहा ", "อ่าน ", "Leyendo ", "Leyendo "],
++        "prefix.write": ["正在写 ", "正在寫 ", "Writing ", "Écriture ", "Schreibt ", "書込中 ", "쓰기 ", "लिख रहा ", "เขียน ", "Escribiendo ", "Escribiendo "],
++        "prefix.edit": ["正在改 ", "正在改 ", "Editing ", "Édition ", "Bearbeitet ", "編集中 ", "수정 ", "संपादन ", "แก้ไข ", "Editando ", "Editando "],
++        "prefix.search": ["正在搜 ", "正在搜 ", "Searching ", "Recherche ", "Sucht ", "検索中 ", "검색 ", "खोज ", "ค้นหา ", "Buscando ", "Buscando "],
++        "prefix.run": ["正在执行 ", "正在執行 ", "Running ", "Exécution ", "Startet ", "実行中 ", "실행 ", "चला रहा ", "รัน ", "Ejecutando ", "Ejecutando "]
++    ]
++
++    static let uiStrings: [String: [String]] = [
++        "menu.switchPet": ["切换桌宠角色", "切換寵物角色", "Switch Pet", "Changer d'animal", "Begleiter wechseln", "ペット切替", "펫 변경", "पालतू बदलें", "เปลี่ยนสัตว์เลี้ยง", "Cambiar mascota", "Cambiar mascota"],
++        "menu.refreshPets": ["刷新宠物列表", "重新整理寵物", "Refresh Pets", "Actualiser", "Aktualisieren", "一覧を更新", "목록 새로고침", "सूची रीफ़्रेश करें", "รีเฟรชรายการ", "Actualizar lista", "Actualizar lista"],
++        "menu.openChat": ["打开关联对话", "開啟關聯對話", "Open Active Chat", "Ouvrir le chat", "Chat öffnen", "会話を開く", "연결된 대화 열기", "चैट खोलें", "เปิดแชท", "Abrir chat", "Abrir chat"],
++        "menu.quickDispatch": ["快捷派活...", "快速派工...", "Quick Dispatch...", "Tâche rapide...", "Schnellauftrag...", "クイック指示...", "빠른 작업...", "त्वरित कार्य...", "สั่งงานด่วน...", "Envío rápido...", "Envío rápido..."],
++        "menu.dockLeft": ["左贴边隐藏", "貼靠左側", "Dock Left", "Ancrer à gauche", "Links andocken", "左に固定", "왼쪽 고정", "बाएँ डॉक करें", "ชิดขอบซ้าย", "Acoplar a la izquierda", "Acoplar a la izquierda"],
++        "menu.dockRight": ["右贴边隐藏", "貼靠右側", "Dock Right", "Ancrer à droite", "Rechts andocken", "右に固定", "오른쪽 고정", "दाएँ डॉक करें", "ชิดขอบขวา", "Acoplar a la derecha", "Acoplar a la derecha"],
++        "menu.settings": ["设置 (Antigravity 面板)...", "設定 (Antigravity 面板)...", "Settings (Antigravity)...", "Paramètres (Antigravity)...", "Einstellungen (Antigravity)...", "設定 (Antigravity)...", "설정 (Antigravity 패널)...", "सेटिंग्स (Antigravity)...", "การตั้งค่า (Antigravity)...", "Configuración (Antigravity)...", "Configuración (Antigravity)..."],
++        "menu.hide": ["隐藏桌宠 (⌥⌘P)", "隱藏桌寵 (⌥⌘P)", "Hide (⌥⌘P)", "Masquer (⌥⌘P)", "Ausblenden (⌥⌘P)", "非表示 (⌥⌘P)", "숨기기 (⌥⌘P)", "छुपाएं (⌥⌘P)", "ซ่อนสัตว์เลี้ยง (⌥⌘P)", "Ocultar (⌥⌘P)", "Ocultar (⌥⌘P)"],
++        "menu.quit": ["退出桌宠", "結束桌寵", "Quit Pet", "Quitter", "Beenden", "終了", "종료", "बाहर निकलें", "ออกจากโปรแกรม", "Salir", "Salir"],
++        "approval.prefix": ["⚠ 审批请求: ", "⚠ 審批請求: ", "⚠ Approve: ", "⚠ Approuver : ", "⚠ Freigabe: ", "⚠ 承認依頼: ", "⚠ 승인 요청: ", "⚠ स्वीकृति: ", "⚠ อนุมัติ: ", "⚠ Aprobar: ", "⚠ Aprobar: "],
++        "approval.allow": ["✓ 允许", "✓ 允許", "✓ Allow", "✓ Autoriser", "✓ Erlauben", "✓ 許可", "✓ 허용", "✓ अनुमति", "✓ อนุญาต", "✓ Permitir", "✓ Permitir"],
++        "approval.deny": ["✕ 拒绝", "✕ 拒絕", "✕ Deny", "✕ Refuser", "✕ Ablehnen", "✕ 拒否", "✕ 거부", "✕ अस्वीकार", "✕ ปฏิเสธ", "✕ Denegar", "✕ Denegar"],
++        "update.available": ["发现新版本 v%@ · 点击一键更新", "發現新版本 v%@ · 點擊一鍵更新", "New release v%@ · Click to update", "Version v%@ · Cliquer pour MAJ", "Update v%@ · Zum Laden klicken", "新バージョン v%@ · クリックで更新", "새 버전 v%@ · 클릭하여 업데이트", "नया संस्करण v%@ · अपडेट करें", "เวอร์ชันใหม่ v%@ · คลิกอัปเดต", "Nueva versión v%@ · Clic para actualizar", "Nueva versión v%@ · Clic para actualizar"],
++        "update.downloading": ["正在下载 v%@...", "正在下載 v%@...", "Downloading v%@...", "Téléchargement v%@...", "Lädt v%@...", "v%@ をダウンロード中...", "v%@ 다운로드 중...", "v%@ डाउनलोड हो रहा है...", "กำลังดาวน์โหลด v%@...", "Descargando v%@...", "Descargando v%@..."],
++        "dispatch.title": ["快捷派活给 Antigravity", "快速派工給 Antigravity", "Quick Dispatch to Antigravity", "Tâche rapide Antigravity", "Schnellauftrag an Antigravity", "Antigravity にクイック指示", "Antigravity에 빠른 작업 보내기", "Antigravity को त्वरित कार्य", "สั่งงานด่วนไปยัง Antigravity", "Envío rápido a Antigravity", "Envío rápido a Antigravity"],
++        "dispatch.subtitle": ["输入指令或 /slash 命令：", "輸入指令或 /slash 命令：", "Enter prompt or /command:", "Entrez une instruction ou /commande :", "Eingabe oder /Befehl:", "プロンプトまたは /コマンドを入力：", "프롬프트 또는 /슬래시 명령 입력:", "प्रॉम्प्ट या /कमांड दर्ज करें:", "ป้อนคำสั่งหรือ /slash:", "Ingresa un prompt o /comando:", "Ingresa un prompt o /comando:"],
++        "dispatch.placeholder": ["例如：运行测试并修复报错", "例如：執行測試並修復錯誤", "e.g. Run tests and fix errors", "ex. Lancer les tests et corriger", "z.B. Tests ausführen und fixen", "例：テストを実行してエラー修正", "예: 테스트 실행 후 오류 수정", "जैसे: टेस्ट चलाएं और त्रुटियाँ ठीक करें", "เช่น รันเทสต์และแก้ข้อผิดพลาด", "ej. Ejecutar pruebas y corregir", "ej. Ejecutar pruebas y corregir"],
++        "dispatch.send": ["发送", "發送", "Send", "Envoyer", "Senden", "送信", "보내기", "भेजें", "ส่ง", "Enviar", "Enviar"],
++        "dispatch.cancel": ["取消", "取消", "Cancel", "Annuler", "Abbrechen", "キャンセル", "취소", "रद्द करें", "ยกเลิก", "Cancelar", "Cancelar"]
++    ]
++
++    static func bl(_ key: String, lang: String) -> String {
++        guard let arr = bubbleI18n[key], !arr.isEmpty else { return key }
++        let idx = langIndex(lang)
++        if idx >= 0 && idx < arr.count && !arr[idx].isEmpty { return arr[idx] }
++        return arr.count > 2 ? arr[2] : arr[0]
+     }
+ 
+-    static func translateBubble(state: String, rawMessage: String, lang: String) -> String {
+-        if lang != "en" {
+-            if !rawMessage.isEmpty { return rawMessage }
+-            switch state {
+-            case "needs_input": return "需要你确认!"
+-            case "blocked": return "任务出错 · 点击查看"
+-            case "ready": return "任务完成!"
+-            case "running": return "思考执行中..."
+-            default: return ""
+-            }
+-        }
++    static func ui(_ key: String, lang: String) -> String {
++        guard let arr = uiStrings[key], !arr.isEmpty else { return key }
++        let idx = langIndex(lang)
++        if idx >= 0 && idx < arr.count && !arr[idx].isEmpty { return arr[idx] }
++        return arr.count > 2 ? arr[2] : arr[0]
++    }
++
++    static func localizedPackName(_ pack: PetPack, lang: String) -> String {
++        if lang == "zh" { return pack.displayName }
++        if lang == "zh-tw", let tw = twPetNames[pack.id] { return tw }
++        if let en = enPetMeta[pack.id]?.0 { return en }
++        return pack.displayName
++    }
++
++    static func localizedPackDesc(_ pack: PetPack, lang: String) -> String {
++        if lang == "zh" || lang == "zh-tw" { return pack.description }
++        if let en = enPetMeta[pack.id]?.1 { return en }
++        return pack.description
++    }
++
++    static func translateBubble(state: String, rawMessage: String, rawMessageEn: String = "", lang: String) -> String {
+         let msg = rawMessage.trimmingCharacters(in: .whitespacesAndNewlines)
+         if msg.isEmpty {
+             switch state {
+-            case "needs_input": return "Needs your input!"
+-            case "blocked": return "Blocked · Click to inspect"
+-            case "ready": return "Task complete!"
+-            case "running": return "Thinking..."
++            case "needs_input": return bl("needsInput", lang: lang)
++            case "blocked": return bl("blocked", lang: lang)
++            case "ready": return bl("ready.default", lang: lang)
++            case "background_running": return bl("后台运行中", lang: lang)
++            case "running": return bl("工作中", lang: lang)
+             default: return ""
+             }
+         }
+-        let map: [String: String] = [
+-            "思考规划中...": "Thinking...",
+-            "思考执行中...": "Working...",
+-            "处理结果中...": "Processing...",
+-            "任务完成!": "Task complete!",
+-            "任务出错 · 点击查看": "Task error · Click to view",
+-            "工具出错 · 点击查看": "Tool error · Click to view",
+-            "查看屏幕中...": "Viewing screen...",
+-            "操作桌面应用中...": "Controlling app...",
+-            "操控桌面中...": "Controlling desktop...",
+-            "编辑代码中...": "Editing code...",
+-            "检索代码中...": "Searching code...",
+-            "运行检查中...": "Running checks...",
+-            "快速分析代码中...": "Analyzing code...",
+-            "分析长文本中...": "Analyzing context...",
+-            "更新桌宠设置...": "Updating pet...",
+-            "调用扩展工具中...": "Running tool...",
+-            "执行命令中...": "Running command...",
+-            "读取文件中...": "Reading files...",
+-            "编写文件中...": "Writing files...",
+-            "修改代码中...": "Editing files...",
+-            "搜索资料中...": "Searching web...",
+-            "调度子代理中...": "Running subagent...",
+-            "等待你回答...": "Waiting for input...",
+-            "管理后台任务...": "Managing tasks...",
+-            "准备开始执行...": "Starting execution...",
+-            "执行任务中...": "Working..."
+-        ]
+-        if let mapped = map[msg] { return mapped }
++        if lang == "zh" { return msg }
++        if bubbleI18n[msg] != nil { return bl(msg, lang: lang) }
++
++        switch msg {
++        case "正在思考...", "思考规划中...", "思考执行中...": return bl("正在思考", lang: lang)
++        case "⚡", "⚡ ...": return "⚡"
++        case "执行命令中...": return bl("正在执行命令", lang: lang)
++        case "读取文件中...": return bl("正在读文件", lang: lang)
++        case "编写文件中...": return bl("正在写文件", lang: lang)
++        case "修改代码中...", "编辑代码中...": return bl("正在改代码", lang: lang)
++        case "检索代码中...": return bl("正在搜代码", lang: lang)
++        case "运行检查中...": return bl("正在跑检查", lang: lang)
++        case "快速分析代码中...": return bl("正在分析代码", lang: lang)
++        case "分析长文本中...": return bl("正在分析长文本", lang: lang)
++        case "搜索资料中...": return bl("正在查资料", lang: lang)
++        case "调度子代理中...": return bl("正在调度子代理", lang: lang)
++        case "等待你回答...": return bl("等待你回答", lang: lang)
++        case "管理后台任务...": return bl("正在管理后台任务", lang: lang)
++        case "准备开始执行...": return bl("准备开始执行", lang: lang)
++        case "查看屏幕中...": return bl("正在看屏幕", lang: lang)
++        case "操作桌面应用中...", "操控桌面中...": return bl("正在操作桌面", lang: lang)
++        case "更新桌宠设置...": return bl("正在更新桌宠", lang: lang)
++        case "调用扩展工具中...", "执行任务中...", "正在执行工具...": return bl("正在执行工具", lang: lang)
++        case "处理结果中...", "整理回复中...": return bl("整理回复中", lang: lang)
++        case "工具出错 · 点击查看", "遇到错误 · 点击查看", "执行出错 · 点击查看": return bl("blocked", lang: lang)
++        case "任务出错 · 点击查看", "任务出错中断": return bl("taskError", lang: lang)
++        case "任务完成!", "✓ 任务完成 · 点击打开": return bl("ready.default", lang: lang)
++        case "需要你确认!", "需要你批准操作!": return bl("needsInput", lang: lang)
++        case "工作中...", "编写代码中...": return bl("工作中", lang: lang)
++        default: break
++        }
++
++        if msg.hasPrefix("正在读 ") { return bl("prefix.read", lang: lang) + String(msg.dropFirst(4)) }
++        if msg.hasPrefix("正在写 ") { return bl("prefix.write", lang: lang) + String(msg.dropFirst(4)) }
++        if msg.hasPrefix("正在改 ") { return bl("prefix.edit", lang: lang) + String(msg.dropFirst(4)) }
++        if msg.hasPrefix("正在搜 ") { return bl("prefix.search", lang: lang) + String(msg.dropFirst(4)) }
++        if msg.hasPrefix("正在执行 ") { return bl("prefix.run", lang: lang) + String(msg.dropFirst(5)) }
++
++        let enMsg = rawMessageEn.trimmingCharacters(in: .whitespacesAndNewlines)
++        if lang == "en" && !enMsg.isEmpty { return enMsg }
+         return msg
+     }
+ }
+@@ -298,8 +439,8 @@ final class PetCanvasView: NSView {
+         approvalHitRects.removeAll()
+ 
+         if let pending = ctrl.currentApproval {
+-            let isEn = I18n.effectiveLanguage(config: ctrl.config) == "en"
+-            let title = (isEn ? "⚠ Approve: " : "⚠ 审批请求: ") + pending.toolName
++            let lang = I18n.effectiveLanguage(config: ctrl.config)
++            let title = I18n.ui("approval.prefix", lang: lang) + pending.toolName
+             let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
+             let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
+             let attrStr = NSAttributedString(string: title, attributes: attrs)
+@@ -319,8 +460,8 @@ final class PetCanvasView: NSView {
+             drawPixelBox(rect: denyRect, fill: NSColor(calibratedRed: 0.94, green: 0.27, blue: 0.27, alpha: 1.0), border: NSColor(calibratedRed: 0.60, green: 0.11, blue: 0.11, alpha: 1.0), lineWidth: 1.5)
+ 
+             let btnFont = NSFont.monospacedSystemFont(ofSize: 10.5, weight: .bold)
+-            let allowStr = NSAttributedString(string: isEn ? "✓ Allow" : "✓ 允许", attributes: [.font: btnFont, .foregroundColor: NSColor.white])
+-            let denyStr = NSAttributedString(string: isEn ? "✕ Deny" : "✕ 拒绝", attributes: [.font: btnFont, .foregroundColor: NSColor.white])
++            let allowStr = NSAttributedString(string: I18n.ui("approval.allow", lang: lang), attributes: [.font: btnFont, .foregroundColor: NSColor.white])
++            let denyStr = NSAttributedString(string: I18n.ui("approval.deny", lang: lang), attributes: [.font: btnFont, .foregroundColor: NSColor.white])
+             allowStr.draw(in: NSRect(x: allowRect.minX + (btnW - allowStr.size().width) / 2.0, y: allowRect.minY + 3.0, width: btnW, height: 16.0))
+             denyStr.draw(in: NSRect(x: denyRect.minX + (btnW - denyStr.size().width) / 2.0, y: denyRect.minY + 3.0, width: btnW, height: 16.0))
+             approvalHitRects.append((allowRect, "allow"))
+@@ -329,10 +470,10 @@ final class PetCanvasView: NSView {
+         }
+ 
+         if ctrl.isUpdatingSelf || !ctrl.availableUpdateVersion.isEmpty {
+-            let isEn = I18n.effectiveLanguage(config: ctrl.config) == "en"
++            let lang = I18n.effectiveLanguage(config: ctrl.config)
+             let label = ctrl.isUpdatingSelf && !ctrl.selfUpdateStatusMsg.isEmpty
+                 ? ctrl.selfUpdateStatusMsg
+-                : (isEn ? "New release v\(ctrl.availableUpdateVersion) · Click to update" : "发现新版本 v\(ctrl.availableUpdateVersion) · 点击一键更新")
++                : String(format: I18n.ui("update.available", lang: lang), ctrl.availableUpdateVersion)
+             let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
+             let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
+             let attrStr = NSAttributedString(string: label, attributes: attrs)
+@@ -1039,11 +1180,18 @@ final class PetController: NSObject, NSApplicationDelegate {
+     func syncWindowSizeForBubbles() {
+         let baseSz = windowSizeForScale(config.Scale)
+         if !isDetailedStyle() || config.BubbleMode == "off" {
+-            if abs(window.frame.width - baseSz.width) > 0.5 || abs(window.frame.height - baseSz.height) > 0.5 {
++            var targetW = baseSz.width
++            if config.BubbleMode != "off", let txt = currentBubbleText(), !txt.isEmpty {
++                let font = NSFont.monospacedSystemFont(ofSize: 12.0, weight: .bold)
++                let tw = NSAttributedString(string: txt, attributes: [.font: font]).size().width
++                let maxSimpleW = CGFloat(344.0 * config.Scale)
++                targetW = min(maxSimpleW, max(baseSz.width, ceil(tw + 48.0)))
++            }
++            if abs(window.frame.width - targetW) > 0.5 || abs(window.frame.height - baseSz.height) > 0.5 {
+                 var f = window.frame
+                 let cx = f.midX
+-                f.size = baseSz
+-                f.origin.x = cx - f.size.width / 2.0
++                f.size = NSSize(width: targetW, height: baseSz.height)
++                f.origin.x = cx - targetW / 2.0
+                 window.setFrame(f, display: true)
+                 canvasView.frame = NSRect(origin: .zero, size: f.size)
+             }
+@@ -1104,25 +1252,17 @@ final class PetController: NSObject, NSApplicationDelegate {
+     }
+ 
+     func shortDetailedState(_ cs: ConvState, lang: String) -> String {
+-        let m = cs.message.trimmingCharacters(in: .whitespacesAndNewlines)
+-        let isEn = (lang == "en")
+-        if m == "思考规划中..." || m == "思考执行中..." { return isEn ? "Thinking" : "思考中" }
+-        if m == "编辑代码中..." || m == "修改代码中..." || m == "快速分析代码中..." { return isEn ? "Editing" : "改代码" }
+-        if m == "读取文件中..." { return isEn ? "Reading" : "读文件" }
+-        if m == "编写文件中..." { return isEn ? "Writing" : "写文件" }
+-        if m == "检索代码中..." { return isEn ? "Searching" : "搜代码" }
+-        if m == "执行命令中..." { return isEn ? "Command" : "跑命令" }
+-        if m == "运行检查中..." { return isEn ? "Checks" : "检查中" }
+-        if m == "处理结果中..." { return isEn ? "Finishing" : "收尾中" }
+-        if m == "查看屏幕中..." || m == "操作桌面应用中..." || m == "操控桌面中..." { return isEn ? "Screen" : "看屏幕" }
+-        if m == "任务完成!" { return isEn ? "Ready" : "已完成" }
+-        if m.contains("出错") { return isEn ? "Blocked" : "报错" }
++        let translated = I18n.translateBubble(state: cs.state, rawMessage: cs.message, rawMessageEn: cs.messageEn, lang: lang)
++        if !translated.isEmpty {
++            return translated.count > 24 ? String(translated.prefix(24)) + "…" : translated
++        }
+         switch cs.state {
+-        case "needs_input": return isEn ? "Input" : "待确认"
+-        case "blocked": return isEn ? "Blocked" : "报错"
+-        case "ready": return isEn ? "Ready" : "已完成"
+-        case "running": return isEn ? "Running" : "运行中"
+-        default: return isEn ? "Idle" : "空闲"
++        case "needs_input": return I18n.bl("needsInput", lang: lang)
++        case "blocked": return I18n.bl("blocked", lang: lang)
++        case "ready": return I18n.bl("ready.default", lang: lang)
++        case "background_running": return I18n.bl("后台运行中", lang: lang)
++        case "running": return I18n.bl("运行中", lang: lang)
++        default: return I18n.bl("空闲", lang: lang)
+         }
+     }
+ 
+@@ -1178,7 +1318,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+         if mode == "alerts" && st != "needs_input" && st != "blocked" && st != "ready" { return nil }
+         guard let top = currentTopConversation() else { return nil }
+         let lang = I18n.effectiveLanguage(config: config)
+-        return I18n.translateBubble(state: top.state, rawMessage: top.message, lang: lang)
++        return I18n.translateBubble(state: top.state, rawMessage: top.message, rawMessageEn: top.messageEn, lang: lang)
+     }
+ 
+     func parseHexColor(_ hex: String) -> NSColor? {
+@@ -1529,59 +1669,68 @@ final class PetController: NSObject, NSApplicationDelegate {
+     func showContextMenu(with event: NSEvent, in view: NSView) {
+         let menu = NSMenu()
+         let lang = I18n.effectiveLanguage(config: config)
+-        let isEn = lang == "en"
+ 
+         let skinMenu = NSMenu()
+         for id in packs.keys.sorted() {
+             let p = packs[id]!
+-            let dn = (isEn ? I18n.enPetMeta[id]?.0 : nil) ?? p.displayName
++            let dn = I18n.localizedPackName(p, lang: lang)
+             let mi = NSMenuItem(title: dn, action: #selector(menuSelectSkin(_:)), keyEquivalent: "")
+             mi.representedObject = id
+             mi.state = (id == config.Skin) ? .on : .off
+             mi.target = self
+             skinMenu.addItem(mi)
+         }
+-        let skinRoot = NSMenuItem(title: isEn ? "Switch Pet" : "切换桌宠角色", action: nil, keyEquivalent: "")
++        skinMenu.addItem(.separator())
++        let refreshItem = NSMenuItem(title: I18n.ui("menu.refreshPets", lang: lang), action: #selector(menuRefreshPets), keyEquivalent: "")
++        refreshItem.target = self
++        skinMenu.addItem(refreshItem)
++
++        let skinRoot = NSMenuItem(title: I18n.ui("menu.switchPet", lang: lang), action: nil, keyEquivalent: "")
+         skinRoot.submenu = skinMenu
+         menu.addItem(skinRoot)
+ 
+-        let openItem = NSMenuItem(title: isEn ? "Open Active Chat" : "打开关联对话", action: #selector(menuOpenChat), keyEquivalent: "")
++        let openItem = NSMenuItem(title: I18n.ui("menu.openChat", lang: lang), action: #selector(menuOpenChat), keyEquivalent: "")
+         openItem.target = self
+         menu.addItem(openItem)
+ 
+-        let dispatchItem = NSMenuItem(title: isEn ? "Quick Dispatch..." : "快捷派活...", action: #selector(menuQuickDispatch), keyEquivalent: "")
++        let dispatchItem = NSMenuItem(title: I18n.ui("menu.quickDispatch", lang: lang), action: #selector(menuQuickDispatch), keyEquivalent: "")
+         dispatchItem.target = self
+         menu.addItem(dispatchItem)
+ 
+-        let dockLeftItem = NSMenuItem(title: isEn ? "Dock Left" : "左贴边隐藏", action: #selector(menuDockLeft), keyEquivalent: "")
++        let dockLeftItem = NSMenuItem(title: I18n.ui("menu.dockLeft", lang: lang), action: #selector(menuDockLeft), keyEquivalent: "")
+         dockLeftItem.state = (dockSide == "left") ? .on : .off
+         dockLeftItem.target = self
+         menu.addItem(dockLeftItem)
+ 
+-        let dockRightItem = NSMenuItem(title: isEn ? "Dock Right" : "右贴边隐藏", action: #selector(menuDockRight), keyEquivalent: "")
++        let dockRightItem = NSMenuItem(title: I18n.ui("menu.dockRight", lang: lang), action: #selector(menuDockRight), keyEquivalent: "")
+         dockRightItem.state = (dockSide == "right") ? .on : .off
+         dockRightItem.target = self
+         menu.addItem(dockRightItem)
+ 
+-        let settingsItem = NSMenuItem(title: isEn ? "Settings (Antigravity)..." : "设置 (Antigravity 面板)...", action: #selector(menuOpenSettingsHint), keyEquivalent: "")
++        let settingsItem = NSMenuItem(title: I18n.ui("menu.settings", lang: lang), action: #selector(menuOpenSettingsHint), keyEquivalent: "")
+         settingsItem.target = self
+         menu.addItem(settingsItem)
+ 
+         menu.addItem(.separator())
+ 
+-        let hideItem = NSMenuItem(title: isEn ? "Hide (⌥⌘P)" : "隐藏桌宠 (⌥⌘P)", action: #selector(menuHide), keyEquivalent: "")
++        let hideItem = NSMenuItem(title: I18n.ui("menu.hide", lang: lang), action: #selector(menuHide), keyEquivalent: "")
+         hideItem.target = self
+         menu.addItem(hideItem)
+ 
+         menu.addItem(.separator())
+ 
+-        let quitItem = NSMenuItem(title: isEn ? "Quit Pet" : "退出桌宠", action: #selector(menuQuit), keyEquivalent: "")
++        let quitItem = NSMenuItem(title: I18n.ui("menu.quit", lang: lang), action: #selector(menuQuit), keyEquivalent: "")
+         quitItem.target = self
+         menu.addItem(quitItem)
+ 
+         NSMenu.popUpContextMenu(menu, with: event, for: view)
+     }
+ 
++    @objc func menuRefreshPets() {
++        loadPetPacks()
++        canvasView.needsDisplay = true
++    }
++
+     @objc func menuDockLeft() {
+         dockSide = "left"; dockPeekOut = false
+         dockIgnoreHoverUntil = Date().addingTimeInterval(0.7)
+@@ -1638,14 +1787,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+     }
+ 
+     func showQuickDispatchWindow() {
+-        let isEn = I18n.effectiveLanguage(config: config) == "en"
++        let lang = I18n.effectiveLanguage(config: config)
+         let alert = NSAlert()
+-        alert.messageText = isEn ? "Quick Dispatch to Antigravity" : "快捷派活给 Antigravity"
+-        alert.informativeText = isEn ? "Enter prompt or /command:" : "输入指令或 /slash 命令："
+-        alert.addButton(withTitle: isEn ? "Send" : "发送")
+-        alert.addButton(withTitle: isEn ? "Cancel" : "取消")
++        alert.messageText = I18n.ui("dispatch.title", lang: lang)
++        alert.informativeText = I18n.ui("dispatch.subtitle", lang: lang)
++        alert.addButton(withTitle: I18n.ui("dispatch.send", lang: lang))
++        alert.addButton(withTitle: I18n.ui("dispatch.cancel", lang: lang))
+         let input = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
+-        input.placeholderString = isEn ? "e.g. Run tests and fix errors" : "例如：运行测试并修复报错"
++        input.placeholderString = I18n.ui("dispatch.placeholder", lang: lang)
+         alert.accessoryView = input
+         NSApp.activate(ignoringOtherApps: true)
+         if alert.runModal() == .alertFirstButtonReturn {
+@@ -1826,11 +1975,12 @@ final class PetController: NSObject, NSApplicationDelegate {
+             let cid = (body["conversationId"] as? String) ?? "default"
+             let st = ((body["state"] as? String) ?? "idle").lowercased()
+             let msg = (body["message"] as? String) ?? ""
++            let msgEn = (body["messageEn"] as? String) ?? ""
+             let title = (body["title"] as? String) ?? ""
+             let isTool = (body["isToolCall"] as? Bool) ?? false
+ 
+             let prev = conversations[cid]?.state ?? "idle"
+-            conversations[cid] = ConvState(conversationId: cid, state: st, message: msg, title: title, updatedAt: Date())
++            conversations[cid] = ConvState(conversationId: cid, state: st, message: msg, messageEn: msgEn, title: title, updatedAt: Date())
+             if cid != "default" { lastConvId = cid }
+             activeConvId = cid
+             if !title.isEmpty { activeTitle = title }
+@@ -1930,7 +2080,10 @@ final class PetController: NSObject, NSApplicationDelegate {
+             case "soundalert":
+                 config.SoundAlert = (val.lowercased() == "true" || val == "1"); saveConfig()
+             case "language":
+-                config.Language = val.isEmpty ? "auto" : val.lowercased(); saveConfig()
++                let rawLang = val.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
++                let norm = I18n.normalizeLocaleCode(rawLang)
++                config.Language = (rawLang.isEmpty || rawLang == "auto") ? "auto" : (norm.isEmpty ? rawLang : norm)
++                saveConfig()
+             case "agylocale":
+                 config.AgyDetectedLocale = val.lowercased(); saveConfig()
+             case "snaptoagy":
+@@ -1955,7 +2108,11 @@ final class PetController: NSObject, NSApplicationDelegate {
+                 if let sk = body["skin"] as? String, packs[sk] != nil { config.Skin = sk }
+                 if let sc = body["scale"] as? Double { applyScale(sc) }
+                 if let bm = body["bubbleMode"] as? String { config.BubbleMode = bm }
+-                if let lg = body["language"] as? String { config.Language = lg.lowercased() }
++                if let lg = body["language"] as? String {
++                    let rawLang = lg.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
++                    let norm = I18n.normalizeLocaleCode(rawLang)
++                    config.Language = (rawLang.isEmpty || rawLang == "auto") ? "auto" : (norm.isEmpty ? rawLang : norm)
++                }
+                 if let aw = body["autoWalk"] as? Bool { config.AutoWalk = aw }
+                 if let ef = body["eyeFollow"] as? Bool { config.EyeFollow = ef }
+                 if let tm = body["topmost"] as? Bool { config.Topmost = tm; window.level = tm ? .floating : .normal }
+@@ -1975,16 +2132,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+ 
+     func healthSnapshot() -> [String: Any] {
+         let lang = I18n.effectiveLanguage(config: config)
+-        let isEn = lang == "en"
+         let pack = activePack()
+-        let dn = (isEn ? I18n.enPetMeta[config.Skin]?.0 : nil) ?? pack?.displayName ?? config.Skin
++        let dn = pack.map { I18n.localizedPackName($0, lang: lang) } ?? config.Skin
+         let petsList: [[String: Any]] = packs.keys.sorted().map { id in
+             let p = packs[id]!
+-            let en = I18n.enPetMeta[id]
+             return [
+                 "id": id,
+-                "displayName": (isEn && en != nil) ? en!.0 : p.displayName,
+-                "description": (isEn && en != nil) ? en!.1 : p.description,
++                "displayName": I18n.localizedPackName(p, lang: lang),
++                "description": I18n.localizedPackDesc(p, lang: lang),
+                 "version": p.version
+             ]
+         }
+@@ -2088,8 +2243,8 @@ final class PetController: NSObject, NSApplicationDelegate {
+     func performSelfUpdate() {
+         guard !isUpdatingSelf, let dlUrl = URL(string: availableUpdateZipUrl) else { return }
+         isUpdatingSelf = true
+-        let isEn = I18n.effectiveLanguage(config: config) == "en"
+-        selfUpdateStatusMsg = isEn ? "Downloading v\(availableUpdateVersion)..." : "正在下载 v\(availableUpdateVersion)..."
++        let lang = I18n.effectiveLanguage(config: config)
++        selfUpdateStatusMsg = String(format: I18n.ui("update.downloading", lang: lang), availableUpdateVersion)
+         canvasView.needsDisplay = true
+         syncWindowSizeForBubbles()
+ 
+diff --git a/build.sh b/build.sh
+index 854646a..39dab8a 100755
+--- a/build.sh
++++ b/build.sh
+@@ -53,5 +53,7 @@ echo "[3/3] Build succeeded: $APP_BUNDLE"
+ 
+ if [[ "${1:-}" == "--launch" || "${1:-}" == "-Launch" ]]; then
+   echo "Launching AntigravityPet.app..."
++  pkill -f "AntigravityPet.app/Contents/MacOS/AntigravityPet" >/dev/null 2>&1 || true
++  sleep 0.3
+   open -g -a "$APP_BUNDLE"
+ fi
