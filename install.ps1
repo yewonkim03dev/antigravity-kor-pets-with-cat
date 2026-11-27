@@ -1,7 +1,8 @@
 param(
     [string]$Lang = "ko",
     [string]$Skin = "hyuji",
-    [switch]$NoCat
+    [switch]$NoCat,
+    [switch]$KeepAccessory
 )
 
 $ErrorActionPreference = "Stop"
@@ -57,6 +58,9 @@ Invoke-RestMethod -Uri "http://127.0.0.1:47821/reload" -Method Post -Body "{}" -
 Invoke-RestMethod -Uri "http://127.0.0.1:47821/control" -Method Post -Body (@{ action = "language"; value = $Lang } | ConvertTo-Json -Compress) -ContentType "application/json" | Out-Null
 if (-not $NoCat) {
     Invoke-RestMethod -Uri "http://127.0.0.1:47821/skin" -Method Post -Body (@{ skin = $Skin } | ConvertTo-Json -Compress) -ContentType "application/json" | Out-Null
+    if (-not $KeepAccessory) {
+        Invoke-RestMethod -Uri "http://127.0.0.1:47821/control" -Method Post -Body '{"action":"accessory","value":"none"}' -ContentType "application/json" | Out-Null
+    }
 }
 
 $health = Invoke-RestMethod -Uri "http://127.0.0.1:47821/health"
@@ -66,6 +70,7 @@ $health = Invoke-RestMethod -Uri "http://127.0.0.1:47821/health"
     displayName       = $health.displayName
     language          = $health.language
     effectiveLanguage = $health.effectiveLanguage
+    accessory         = $health.accessory
     eyeFollow         = $health.eyeFollow
     visible           = $health.visible
 } | ConvertTo-Json

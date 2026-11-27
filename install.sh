@@ -14,6 +14,7 @@ TESTED_UPSTREAM_COMMIT="1c3a680f0614cf69e93f9748c5e6910946334b58"
 LANG_CODE="ko"
 SKIN_ID="hyuji"
 INSTALL_CAT=true
+DISABLE_ACCESSORY=true
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -27,6 +28,11 @@ while [[ $# -gt 0 ]]; do
       ;;
     --no-cat|--patch-only)
       INSTALL_CAT=false
+      DISABLE_ACCESSORY=false
+      shift
+      ;;
+    --keep-accessory)
+      DISABLE_ACCESSORY=false
       shift
       ;;
     -h|--help)
@@ -38,6 +44,7 @@ Options:
   --skin <id>        Set active pet skin after install (default: hyuji)
   --no-cat           Skip installing/activating the Hyuji cat pet (apply macOS Korean patch only)
   --patch-only       Alias for --no-cat
+  --keep-accessory   Keep default auto-unlocked pixel accessories (glasses/cap/coffee/crown) enabled
   -h, --help         Show this help message
 EOF
       exit 0
@@ -137,6 +144,12 @@ if [[ "$INSTALL_CAT" == "true" ]]; then
     -d "{\"skin\":\"$SKIN_ID\"}" >/dev/null
 fi
 
+if [[ "$DISABLE_ACCESSORY" == "true" ]]; then
+  curl -fsS -X POST http://127.0.0.1:47821/control \
+    -H 'Content-Type: application/json' \
+    -d '{"action":"accessory","value":"none"}' >/dev/null
+fi
+
 HEALTH_JSON="$(curl -fsS http://127.0.0.1:47821/health)"
 echo ""
 echo "=== Verification ==="
@@ -149,6 +162,7 @@ summary = {
     "displayName": d.get("displayName"),
     "language": d.get("language"),
     "effectiveLanguage": d.get("effectiveLanguage"),
+    "accessory": d.get("accessory"),
     "eyeFollow": d.get("eyeFollow"),
     "visible": d.get("visible"),
 }

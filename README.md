@@ -14,6 +14,7 @@ Google Antigravity용 오픈소스 데스크톱 펫 플러그인 [`Wlaeg/antigra
 2. **시선 각도 보정 완료된 고양이 펫 `휴지(hyuji)` (`pets/hyuji/`)**
    - Codex 펫 스프라이트 시트(`1536×2288`, `8×11`)는 16방향 시선 프레임(9~10행)이 **12시 기준 시계방향**인 반면, Antigravity Pet은 **3시 기준 시계방향**을 사용해 시선이 90° 어긋납니다.
    - 9~10행을 4칸(+90°) 보정하여 마우스 커서를 정확히 쳐다보도록 맞춘 `hyuji` 펫이 바로 포함되어 있습니다.
+   - Antigravity Pet의 기본 성장 액세서리(`Accessory: "auto"`)는 작업 5회 이상 완료 시 픽셀 선글라스(20회 모자, 50회 커피잔, 100회 왕관)를 펫 얼굴 위에 자동으로 덧그리므로, 실사/커스텀 펫 얼굴을 가리지 않도록 설치 스크립트가 기본으로 **`accessory: "none"`**으로 꺼 줍니다.
 3. **다른 코덱스 펫 변환 도구 (`scripts/fix_codex_pet_eyes.py`)**
    - 본인이 쓰던 다른 Codex 펫(`~/.codex/pets/<펫>/`)도 한 줄로 시선 보정 + `.webp`→`.png` 변환 + `.zip` 패키징할 수 있습니다.
 
@@ -64,15 +65,16 @@ Supported `install.sh` flags (pass if the user asked for a specific option):
 - `--no-cat` (or `--patch-only`): Install/patch Antigravity Pet in Korean without copying or switching to `hyuji`.
 - `--lang <code>`: Language code (`ko` default, or `en`, `ja`, `zh`, `zh-tw`, `auto`, etc.).
 - `--skin <id>`: Active pet skin ID (`hyuji` default, or built-in `cyber-fox`, `shiba-dog`, `shadow-cat`, `astro-bot`, `byte-ghost`, `pixel-dragon`, `android-bugdroid`, `flutter-dash`).
+- `--keep-accessory`: Keep Antigravity Pet's auto-unlocked pixel accessories enabled (by default, installing `hyuji` sets `accessory: "none"` so pixel glasses/caps/crowns do not overlay onto the cat's face after 5+ completed tasks).
 
 #### Windows (PowerShell)
-Windows `Wlaeg/antigravity-pet` v4.6.0 already includes built-in 11-locale Korean support, so `install.ps1` clones the plugin, installs `hyuji`, builds/launches, and sets `language=ko` + `skin=hyuji`:
+Windows `Wlaeg/antigravity-pet` v4.6.0 already includes built-in 11-locale Korean support, so `install.ps1` clones the plugin, installs `hyuji`, builds/launches, and sets `language=ko` + `skin=hyuji` + `accessory=none`:
 ```powershell
 git clone https://github.com/yewonkim03dev/antigravity-kor-pets-with-cat.git "$env:TEMP\antigravity-kor-pets-with-cat"
 powershell -ExecutionPolicy Bypass -File "$env:TEMP\antigravity-kor-pets-with-cat\install.ps1"
 Remove-Item -Recurse -Force "$env:TEMP\antigravity-kor-pets-with-cat"
 ```
-Supported `install.ps1` flags: `-NoCat`, `-Lang ko`, `-Skin hyuji`.
+Supported `install.ps1` flags: `-NoCat`, `-Lang ko`, `-Skin hyuji`, `-KeepAccessory`.
 
 ### Step 2: Verify Before Replying to the User
 Confirm all of the following succeeded (printed automatically at the end of `install.sh` / `install.ps1`):
@@ -80,7 +82,7 @@ Confirm all of the following succeeded (printed automatically at the end of `ins
    - `"ok": true`
    - `"visible": true`
    - `"effectiveLanguage": "ko"` (or requested `--lang`)
-   - `"skin": "hyuji"` (unless `--no-cat` was passed)
+   - `"skin": "hyuji"` and `"accessory": "none"` (unless `--no-cat` / `--keep-accessory` was passed)
 2. `agy plugin list` (if `agy` CLI is available) shows `antigravity-pet (enabled)` with hooks, skills, and MCP server loaded.
 3. *(Optional live bubble check)* Send a quick preview state to confirm Korean rendering:
    ```bash
@@ -111,10 +113,11 @@ If the user also wants to import a custom pet from `~/.codex/pets/<pet-id>/`:
      "spritesheetPath": "spritesheet.png"
    }
    ```
-5. Reload and activate via the local API:
+5. Reload, activate, and disable pixel accessory overlays (recommended for realistic Codex pets) via the local API:
    ```bash
    curl -fsS -X POST http://127.0.0.1:47821/reload -H 'Content-Type: application/json' -d '{}'
    curl -fsS -X POST http://127.0.0.1:47821/skin -H 'Content-Type: application/json' -d '{"skin":"<pet-id>"}'
+   curl -fsS -X POST http://127.0.0.1:47821/control -H 'Content-Type: application/json' -d '{"action":"accessory","value":"none"}'
    ```
 
 ### Step 4: Final Handover Checklist for the User
