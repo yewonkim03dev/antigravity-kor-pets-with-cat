@@ -1,5 +1,5 @@
 diff --git a/app/AntigravityPet.swift b/app/AntigravityPet.swift
-index 394aab4..3d41613 100644
+index 394aab4..97926c5 100644
 --- a/app/AntigravityPet.swift
 +++ b/app/AntigravityPet.swift
 @@ -113,6 +113,7 @@ struct ConvState {
@@ -10,7 +10,7 @@ index 394aab4..3d41613 100644
      var title: String
      var updatedAt: Date
  }
-@@ -145,92 +146,241 @@ final class I18n {
+@@ -145,92 +146,270 @@ final class I18n {
          "flutter-dash": ("Flutter Dash", "Official Google Flutter & Dart blue bird mascot")
      ]
  
@@ -117,8 +117,23 @@ index 394aab4..3d41613 100644
 +        "运行中": ["运行中", "執行中", "Running", "En cours", "Aktiv", "実行中", "실행 중", "चल रहा है", "กำลังทำงาน", "Ejecutando", "Ejecutando"],
 +        "空闲": ["空闲", "空閒", "Idle", "Inactif", "Inaktiv", "待機中", "대기 중", "निष्क्रिय", "พร้อมใช้งาน", "En reposo", "En reposo"],
 +        "后台运行中": ["后台运行中", "背景執行中", "Running in background", "En arrière-plan", "Im Hintergrund", "バックグラウンド実行", "백그라운드 실행 중", "पृष्ठभूमि में सक्रिय", "ทำงานเบื้องหลัง", "En segundo plano", "En segundo plano"],
++        "后台运行代码": ["后台运行代码", "背景執行程式碼", "Running code in bg", "Code en arrière-plan", "Code im Hintergrund", "背景コード実行中", "백그라운드 코드 실행", "पृष्ठभूमि कोड", "รันโค้ดเบื้องหลัง", "Código en 2.º plano", "Código en 2.º plano"],
++        "后台工作流": ["后台工作流", "背景工作流程", "Bg workflow", "Workflow fond", "Hintergr.-Workflow", "背景ワークフロー", "백그라운드 워크플로우", "पृष्ठभूमि वर्कफ़्लो", "เวิร์กโฟลว์เบื้องหลัง", "Flujo en 2.º plano", "Flujo en 2.º plano"],
++        "后台子代理": ["后台子代理", "背景子代理", "Bg subagent", "Sous-agent fond", "Hintergr.-Subagent", "背景サブエージェント", "백그라운드 서브에이전트", "पृष्ठभूमि सब-एजेंट", "ซับเอเจนต์เบื้องหลัง", "Subagente fondo", "Subagente fondo"],
++        "后台子代理协作中": ["后台子代理协作中", "背景子代理協作中", "Swarm working", "Essaim actif", "Swarm aktiv", "Swarm 実行中", "서브에이전트 협업 중", "स्वाम सक्रिय", "ซับเอเจนต์ทำงานร่วมกัน", "Swarm activo", "Swarm activo"],
++        "定时任务": ["定时任务", "排程任務", "Scheduled job", "Tâche planifiée", "Zeitplan", "定期タスク", "예약 작업", "निर्धारित कार्य", "งานตามกำหนด", "Tarea programada", "Tarea programada"],
++        "定时等待": ["定时等待", "計時等待", "Timer waiting", "Minuteur", "Timer läuft", "タイマー待機", "타이머 대기", "टाइमर प्रतीक्षा", "รอตัวจับเวลา", "Temporizador", "Temporizador"],
++        "后台命令": ["后台命令", "背景命令", "Bg command", "Commande fond", "Hintergr.-Befehl", "背景コマンド", "백그라운드 명령", "पृष्ठभूमि कमांड", "คำสั่งเบื้องหลัง", "Comando fondo", "Comando fondo"],
++        "后台任务": ["后台任务", "背景任務", "Bg task", "Tâche fond", "Hintergrund", "背景タスク", "백그라운드 작업", "पृष्ठभूमि कार्य", "งานเบื้องหลัง", "Tarea fondo", "Tarea fondo"],
 +        "后台任务已完成": ["后台任务已完成", "背景任務已完成", "Bg task done", "Tâche fond terminée", "Hintergrund fertig", "背景タスク完了", "백그라운드 완료", "पृष्ठभूमि पूर्ण", "งานเบื้องหลังเสร็จสิ้น", "Tarea fondo lista", "Tarea fondo lista"],
 +        "后台任务出错": ["后台任务出错", "背景任務出錯", "Bg task failed", "Tâche fond échouée", "Hintergrund Fehler", "背景タスクエラー", "백그라운드 오류", "पृष्ठभूमि त्रुटि", "งานเบื้องหลังผิดพลาด", "Error tarea fondo", "Error tarea fondo"],
++        "后台任务已结束": ["后台任务已结束", "背景任務已結束", "Bg task ended", "Tâche fond finie", "Hintergrund beendet", "背景タスク終了", "백그라운드 종료", "पृष्ठभूमि समाप्त", "งานเบื้องหลังจบแล้ว", "Tarea fondo fin", "Tarea fondo fin"],
++        "后台命令已结束": ["后台命令已结束", "背景命令已結束", "Bg command ended", "Commande finie", "Befehl beendet", "背景コマンド終了", "백그라운드 명령 종료", "कमांड समाप्त", "คำสั่งเบื้องหลังจบแล้ว", "Comando fin", "Comando fin"],
++        "后台子代理已结束": ["后台子代理已结束", "背景子代理已結束", "Bg subagent ended", "Sous-agent fini", "Subagent beendet", "背景サブエージェント終了", "서브에이전트 종료", "सब-एजेंट समाप्त", "ซับเอเจนต์จบแล้ว", "Subagente fin", "Subagente fin"],
++        "Swarm 协作已结束": ["Swarm 协作已结束", "Swarm 協作已結束", "Swarm ended", "Swarm terminé", "Swarm beendet", "Swarm 終了", "Swarm 협업 종료", "Swarm समाप्त", "Swarm จบแล้ว", "Swarm finalizado", "Swarm finalizado"],
++        "prefix.bg": ["后台: ", "背景: ", "Bg: ", "Fond : ", "Hintergr.: ", "背景: ", "백그라운드: ", "पृष्ठभूमि: ", "เบื้องหลัง: ", "Fondo: ", "Fondo: "],
++        "prefix.cron": ["定时任务 ", "排程任務 ", "Cron ", "Cron ", "Cron ", "定期 ", "예약 ", "क्रॉन ", "กำหนดเวลา ", "Cron ", "Cron "],
++        "prefix.timer": ["定时等待 ", "計時等待 ", "Timer ", "Minuteur ", "Timer ", "タイマー ", "타이머 ", "टाइमर ", "ตัวจับเวลา ", "Timer ", "Timer "],
 +        "工具出错": ["工具出错", "工具出錯", "Tool error", "Erreur outil", "Tool-Fehler", "ツールエラー", "도구 오류", "टूल त्रुटि", "เครื่องมือผิดพลาด", "Error herramienta", "Error herramienta"],
 +        "ready.default": ["✓ 任务完成 · 点击打开", "✓ 任務完成 · 點擊開啟", "✓ Task Ready · Click", "✓ Terminé · Cliquer", "✓ Bereit · Klicken", "✓ 完了 · クリック", "✓ 완료 · 클릭", "✓ पूर्ण · क्लिक करें", "✓ เสร็จสิ้น · คลิก", "✓ Listo · Clic", "✓ Listo · Clic"],
 +        "needsInput": ["需要你确认!", "需要你確認!", "Needs your input!", "Action requise !", "Eingabe nötig!", "確認が必要です!", "확인이 필요합니다!", "इनपुट आवश्यक!", "รอการยืนยัน!", "¡Requiere entrada!", "¡Requiere respuesta!"],
@@ -173,6 +188,9 @@ index 394aab4..3d41613 100644
 +        "size.dialogTitle": ["设置宠物大小 (px)", "設定寵物大小 (px)", "Set Pet Size (px)", "Définir la taille (px)", "Größe festlegen (px)", "ペットのサイズ設定 (px)", "펫 크기 설정 (px)", "पालतू का आकार (px)", "ตั้งค่าขนาด (px)", "Establecer tamaño (px)", "Establecer tamaño (px)"],
 +        "size.dialogSubtitle": ["输入宽度像素 (48 ~ 420，默认 140)：", "輸入寬度像素 (48 ~ 420，預設 140)：", "Enter width in pixels (48 ~ 420, default 140):", "Largeur en pixels (48 ~ 420, défaut 140) :", "Breite in Pixeln (48 ~ 420, Standard 140):", "幅をピクセルで入力 (48 ~ 420、標準 140)：", "가로 픽셀 크기를 입력하세요 (48 ~ 420, 기본 140):", "चौड़ाई पिक्सेल में दर्ज करें (48 ~ 420, डिफ़ॉल्ट 140):", "ป้อนความกว้างเป็นพิกเซล (48 ~ 420, ค่าเริ่มต้น 140):", "Ingresa el ancho en píxeles (48 ~ 420, predeterminado 140):", "Ingresa el ancho en píxeles (48 ~ 420, predeterminado 140):"],
 +        "size.apply": ["应用", "套用", "Apply", "Appliquer", "Anwenden", "適用", "적용", "लागू करें", "ใช้", "Aplicar", "Aplicar"],
++        "accessory.unlocked": ["已解锁新配饰: %@", "已解鎖新配飾: %@", "Unlocked Accessory: %@", "Accessoire débloqué : %@", "Accessoire freigeschaltet: %@", "新アクセサリ解放: %@", "새 액세서리 해금: %@", "नया एक्सेसरी अनलॉक: %@", "ปลดล็อกเครื่องประดับใหม่: %@", "Accesorio desbloqueado: %@", "Accesorio desbloqueado: %@"],
++        "accessory.surprise": ["惊喜模式", "驚喜模式", "Surprise Mode", "Mode Surprise", "Überraschungsmodus", "サプライズモード", "서프라이즈 모드", "सरप्राइज़ मोड", "โหมดเซอร์ไพรส์", "Modo Sorpresa", "Modo Sorpresa"],
++        "accessory.starter": ["神秘配饰 %d", "神秘配飾 %d", "Starter #%d", "Accessoire #%d", "Starter #%d", "スターター #%d", "스타터 액세서리 #%d", "स्टार्टर #%d", "เครื่องประดับ #%d", "Inicial #%d", "Inicial #%d"],
 +        "menu.callHint": ["召唤到光标 (⌥⌘G / ⌃⌥点击)", "召喚到游標 (⌥⌘G / ⌃⌥點擊)", "Call to Cursor (⌥⌘G / ⌃⌥Click)", "Appeler au curseur (⌥⌘G / ⌃⌥Clic)", "Zum Cursor rufen (⌥⌘G / ⌃⌥Klick)", "カーソルへ呼ぶ (⌥⌘G / ⌃⌥クリック)", "커서로 부르기 (⌥⌘G / ⌃⌥클릭)", "कर्सर पर बुलाएं (⌥⌘G / ⌃⌥क्लिक)", "เรียกมาที่เคอร์เซอร์ (⌥⌘G / ⌃⌥คลิก)", "Llamar al cursor (⌥⌘G / ⌃⌥Clic)", "Llamar al cursor (⌥⌘G / ⌃⌥Clic)"],
 +        "menu.hide": ["隐藏桌宠 (⌥⌘P)", "隱藏桌寵 (⌥⌘P)", "Hide (⌥⌘P)", "Masquer (⌥⌘P)", "Ausblenden (⌥⌘P)", "非表示 (⌥⌘P)", "숨기기 (⌥⌘P)", "छुपाएं (⌥⌘P)", "ซ่อนสัตว์เลี้ยง (⌥⌘P)", "Ocultar (⌥⌘P)", "Ocultar (⌥⌘P)"],
 +        "menu.quit": ["退出桌宠", "結束桌寵", "Quit Pet", "Quitter", "Beenden", "終了", "종료", "बाहर निकलें", "ออกจากโปรแกรม", "Salir", "Salir"],
@@ -308,13 +326,24 @@ index 394aab4..3d41613 100644
 +        if msg.hasPrefix("正在改 ") { return bl("prefix.edit", lang: lang) + String(msg.dropFirst(4)) }
 +        if msg.hasPrefix("正在搜 ") { return bl("prefix.search", lang: lang) + String(msg.dropFirst(4)) }
 +        if msg.hasPrefix("正在执行 ") { return bl("prefix.run", lang: lang) + String(msg.dropFirst(5)) }
++        if msg.hasPrefix("后台: ") {
++            let suffix = String(msg.dropFirst(4))
++            return bl("prefix.bg", lang: lang) + (suffix == "任务" ? bl("后台任务", lang: lang) : suffix)
++        }
++        if msg.hasPrefix("定时任务 ") { return bl("prefix.cron", lang: lang) + String(msg.dropFirst(5)) }
++        if msg.hasPrefix("定时等待 ") { return bl("prefix.timer", lang: lang) + String(msg.dropFirst(5)) }
++        if msg.hasSuffix("已结束") {
++            let base = String(msg.dropLast(3))
++            let locBase = bubbleI18n[base] != nil ? bl(base, lang: lang) : base
++            return locBase + " · " + bl("后台任务已结束", lang: lang)
++        }
 +
 +        let enMsg = rawMessageEn.trimmingCharacters(in: .whitespacesAndNewlines)
-+        if lang == "en" && !enMsg.isEmpty { return enMsg }
++        if !enMsg.isEmpty && lang != "zh" && lang != "zh-tw" { return enMsg }
          return msg
      }
  }
-@@ -343,8 +493,8 @@ final class PetCanvasView: NSView {
+@@ -343,8 +522,8 @@ final class PetCanvasView: NSView {
          approvalHitRects.removeAll()
  
          if let pending = ctrl.currentApproval {
@@ -325,7 +354,7 @@ index 394aab4..3d41613 100644
              let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
              let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
              let attrStr = NSAttributedString(string: title, attributes: attrs)
-@@ -364,8 +514,8 @@ final class PetCanvasView: NSView {
+@@ -364,8 +543,8 @@ final class PetCanvasView: NSView {
              drawPixelBox(rect: denyRect, fill: NSColor(calibratedRed: 0.94, green: 0.27, blue: 0.27, alpha: 1.0), border: NSColor(calibratedRed: 0.60, green: 0.11, blue: 0.11, alpha: 1.0), lineWidth: 1.5)
  
              let btnFont = NSFont.monospacedSystemFont(ofSize: 10.5, weight: .bold)
@@ -336,7 +365,7 @@ index 394aab4..3d41613 100644
              allowStr.draw(in: NSRect(x: allowRect.minX + (btnW - allowStr.size().width) / 2.0, y: allowRect.minY + 3.0, width: btnW, height: 16.0))
              denyStr.draw(in: NSRect(x: denyRect.minX + (btnW - denyStr.size().width) / 2.0, y: denyRect.minY + 3.0, width: btnW, height: 16.0))
              approvalHitRects.append((allowRect, "allow"))
-@@ -374,10 +524,10 @@ final class PetCanvasView: NSView {
+@@ -374,10 +553,10 @@ final class PetCanvasView: NSView {
          }
  
          if ctrl.isUpdatingSelf || !ctrl.availableUpdateVersion.isEmpty {
@@ -349,7 +378,19 @@ index 394aab4..3d41613 100644
              let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
              let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
              let attrStr = NSAttributedString(string: label, attributes: attrs)
-@@ -826,22 +976,40 @@ final class PetCanvasView: NSView {
+@@ -398,9 +577,9 @@ final class PetCanvasView: NSView {
+         if ctrl.config.BubbleMode == "off" { return }
+ 
+         if !ctrl.unlockedBannerAcc.isEmpty {
+-            let isEn = I18n.effectiveLanguage(config: ctrl.config) == "en"
++            let lang = I18n.effectiveLanguage(config: ctrl.config)
+             let accName = ctrl.accessoryDisplayName(ctrl.unlockedBannerAcc)
+-            let label = isEn ? "Unlocked Accessory: \(accName)" : "已解锁新配饰: \(accName)"
++            let label = String(format: I18n.ui("accessory.unlocked", lang: lang), accName)
+             let font = NSFont.monospacedSystemFont(ofSize: 11.5, weight: .bold)
+             let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
+             let attrStr = NSAttributedString(string: label, attributes: attrs)
+@@ -826,22 +1005,40 @@ final class PetCanvasView: NSView {
          lastDragScreenX = dragStartScreen.x
          windowStartOrigin = win.frame.origin
          didDrag = false
@@ -395,7 +436,7 @@ index 394aab4..3d41613 100644
      }
  
      private var pendingClickWork: DispatchWorkItem?
-@@ -849,11 +1017,16 @@ final class PetCanvasView: NSView {
+@@ -849,11 +1046,16 @@ final class PetCanvasView: NSView {
      override func mouseUp(with event: NSEvent) {
          controller?.isDragging = false
          controller?.dragTargetAngle = 0
@@ -412,7 +453,7 @@ index 394aab4..3d41613 100644
              controller?.overrideRow = PetAnimRow.jump.rawValue
              controller?.overrideUntil = Date().addingTimeInterval(0.6)
          } else {
-@@ -921,15 +1094,24 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -921,15 +1123,24 @@ final class PetController: NSObject, NSApplicationDelegate {
      var walkDir: Int = 0
      var walkUntil: Date = .distantPast
      var nextWalkAt: Date = Date().addingTimeInterval(14)
@@ -437,7 +478,7 @@ index 394aab4..3d41613 100644
      var bubbleExpanded: Bool = false
      var currentApproval: PendingApproval?
      var approvalQueue: [PendingApproval] = []
-@@ -944,6 +1126,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -944,6 +1155,7 @@ final class PetController: NSObject, NSApplicationDelegate {
      let port: UInt16 = 47821
      var serverSocket: Int32 = -1
      var hotKeyRef: EventHotKeyRef?
@@ -445,7 +486,7 @@ index 394aab4..3d41613 100644
      var httpBridgeToken: String = ""
      var availableUpdateVersion: String = ""
      var availableUpdateZipUrl: String = ""
-@@ -986,6 +1169,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -986,6 +1198,7 @@ final class PetController: NSObject, NSApplicationDelegate {
          loadPetPacks()
          setupWindow()
          setupGlobalHotkey()
@@ -453,7 +494,7 @@ index 394aab4..3d41613 100644
          startHttpServer()
  
          animTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
-@@ -1009,6 +1193,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1009,6 +1222,14 @@ final class PetController: NSObject, NSApplicationDelegate {
              UnregisterEventHotKey(hk)
              hotKeyRef = nil
          }
@@ -468,7 +509,7 @@ index 394aab4..3d41613 100644
          if serverSocket >= 0 { Darwin.close(serverSocket) }
      }
  
-@@ -1158,15 +1350,26 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1158,15 +1379,26 @@ final class PetController: NSObject, NSApplicationDelegate {
          saveConfig()
      }
  
@@ -496,7 +537,7 @@ index 394aab4..3d41613 100644
          saveWindowPosition()
      }
  
-@@ -1179,22 +1382,95 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1179,22 +1411,95 @@ final class PetController: NSObject, NSApplicationDelegate {
          }
      }
  
@@ -598,7 +639,7 @@ index 394aab4..3d41613 100644
      }
  
      // MARK: Antigravity Lifecycle & Click-to-Jump
-@@ -1252,13 +1528,21 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1252,13 +1557,21 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func syncWindowSizeForBubbles() {
@@ -623,7 +664,7 @@ index 394aab4..3d41613 100644
                  window.setFrame(f, display: true)
                  canvasView.frame = NSRect(origin: .zero, size: f.size)
              }
-@@ -1319,25 +1603,17 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1319,25 +1632,17 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func shortDetailedState(_ cs: ConvState, lang: String) -> String {
@@ -659,7 +700,7 @@ index 394aab4..3d41613 100644
          }
      }
  
-@@ -1393,7 +1669,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1393,7 +1698,7 @@ final class PetController: NSObject, NSApplicationDelegate {
          if mode == "alerts" && st != "needs_input" && st != "blocked" && st != "ready" { return nil }
          guard let top = currentTopConversation() else { return nil }
          let lang = I18n.effectiveLanguage(config: config)
@@ -668,7 +709,31 @@ index 394aab4..3d41613 100644
      }
  
      func parseHexColor(_ hex: String) -> NSColor? {
-@@ -1571,10 +1847,22 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1449,15 +1754,16 @@ final class PetController: NSObject, NSApplicationDelegate {
+     }
+ 
+     func accessoryDisplayName(_ acc: String) -> String {
+-        let isEn = I18n.effectiveLanguage(config: config) == "en"
++        let lang = I18n.effectiveLanguage(config: config)
++        let useZh = (lang == "zh" || lang == "zh-tw")
+         let norm = acc.lowercased()
+-        if norm == "surprise" { return isEn ? "Surprise Mode" : "惊喜模式" }
+-        if let st = starterAccessoryItem(norm) { return isEn ? st.nameEn : st.nameZh }
++        if norm == "surprise" { return I18n.ui("accessory.surprise", lang: lang) }
++        if let st = starterAccessoryItem(norm) { return useZh ? st.nameZh : st.nameEn }
+         switch norm {
+-        case "slot1": return isEn ? "Starter #1" : "神秘配饰 1"
+-        case "slot2": return isEn ? "Starter #2" : "神秘配饰 2"
+-        case "slot3": return isEn ? "Starter #3" : "神秘配饰 3"
+-        case "slot4": return isEn ? "Starter #4" : "神秘配饰 4"
++        case "slot1": return String(format: I18n.ui("accessory.starter", lang: lang), 1)
++        case "slot2": return String(format: I18n.ui("accessory.starter", lang: lang), 2)
++        case "slot3": return String(format: I18n.ui("accessory.starter", lang: lang), 3)
++        case "slot4": return String(format: I18n.ui("accessory.starter", lang: lang), 4)
+         default: return acc
+         }
+     }
+@@ -1571,10 +1877,22 @@ final class PetController: NSObject, NSApplicationDelegate {
          let now = Date()
          var row = 0
          if isDragging {
@@ -691,7 +756,7 @@ index 394aab4..3d41613 100644
          if now < overrideUntil, let ov = overrideRow {
              row = ov
          } else {
-@@ -1596,6 +1884,16 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1596,6 +1914,16 @@ final class PetController: NSObject, NSApplicationDelegate {
                  }
              }
          }
@@ -708,7 +773,7 @@ index 394aab4..3d41613 100644
          let maxF = rowFrames[min(row, rowFrames.count - 1)]
          let frame = Int(animTime * 9.0) % max(1, maxF)
          return (row, frame)
-@@ -1643,7 +1941,9 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1643,7 +1971,9 @@ final class PetController: NSObject, NSApplicationDelegate {
          }
  
          if isDragging {
@@ -719,7 +784,7 @@ index 394aab4..3d41613 100644
              let target = dragTargetAngle + dangle
              dragCurrentAngle += (target - dragCurrentAngle) * 0.35
              dragTargetAngle *= 0.78
-@@ -1656,7 +1956,55 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1656,7 +1986,55 @@ final class PetController: NSObject, NSApplicationDelegate {
              dragScaleY += (1.0 - dragScaleY) * 0.35
          }
  
@@ -776,7 +841,7 @@ index 394aab4..3d41613 100644
              // 待机散步
              if config.AutoWalk && !fullscreenPeekActive && !hiddenByFullscreen && dockSide.isEmpty {
                  if walkDir != 0 && now < walkUntil {
-@@ -1703,7 +2051,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1703,7 +2081,7 @@ final class PetController: NSObject, NSApplicationDelegate {
  
          if visible {
              // 全屏应用避让、关键提醒贴边出现与 Antigravity 窗口边缘吸附
@@ -785,7 +850,7 @@ index 394aab4..3d41613 100644
                  let fs = isOtherAppFullscreen()
                  let urgent = (st == "ready" || st == "needs_input" || st == "blocked" || currentApproval != nil)
                  if fs {
-@@ -1737,7 +2085,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1737,7 +2115,7 @@ final class PetController: NSObject, NSApplicationDelegate {
                      }
                      window.alphaValue = 1.0
                  }
@@ -794,7 +859,7 @@ index 394aab4..3d41613 100644
                  if fullscreenPeekActive {
                      if let saved = savedNormalOrigin { window.setFrameOrigin(saved) }
                      fullscreenPeekActive = false
-@@ -1835,14 +2183,19 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1835,14 +2213,19 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func isOtherAppFullscreen() -> Bool {
@@ -819,7 +884,7 @@ index 394aab4..3d41613 100644
              if let boundsDict = info[kCGWindowBounds as String] as? [String: Any],
                 let w = boundsDict["Width"] as? CGFloat,
                 let h = boundsDict["Height"] as? CGFloat {
-@@ -1876,59 +2229,136 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1876,59 +2259,136 @@ final class PetController: NSObject, NSApplicationDelegate {
      func showContextMenu(with event: NSEvent, in view: NSView) {
          let menu = NSMenu()
          let lang = I18n.effectiveLanguage(config: config)
@@ -966,7 +1031,7 @@ index 394aab4..3d41613 100644
      @objc func menuDockLeft() {
          dockSide = "left"; dockPeekOut = false
          dockIgnoreHoverUntil = Date().addingTimeInterval(0.7)
-@@ -1985,14 +2415,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1985,14 +2445,14 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func showQuickDispatchWindow() {
@@ -987,7 +1052,7 @@ index 394aab4..3d41613 100644
          alert.accessoryView = input
          NSApp.activate(ignoringOtherApps: true)
          if alert.runModal() == .alertFirstButtonReturn {
-@@ -2187,11 +2617,12 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2187,11 +2647,12 @@ final class PetController: NSObject, NSApplicationDelegate {
              let cid = (body["conversationId"] as? String) ?? "default"
              let st = ((body["state"] as? String) ?? "idle").lowercased()
              let msg = (body["message"] as? String) ?? ""
@@ -1001,7 +1066,16 @@ index 394aab4..3d41613 100644
              if cid != "default" { lastConvId = cid }
              activeConvId = cid
              if !title.isEmpty { activeTitle = title }
-@@ -2276,6 +2707,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2201,7 +2662,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+                 let prevDone = config.CompletedTasksCount
+                 config.CompletedTasksCount = prevDone + 1
+                 let newly = newlyUnlockedAccessory(prevDone: prevDone, newDone: config.CompletedTasksCount)
+-                if !newly.isEmpty {
++                if !newly.isEmpty && isAccessorySupportedForCurrentSkin() && config.Accessory.lowercased() != "none" {
+                     unlockedBannerAcc = newly
+                     unlockedBannerShownAt = Date()
+                 }
+@@ -2276,6 +2737,14 @@ final class PetController: NSObject, NSApplicationDelegate {
                  walkUntil = Date().addingTimeInterval(3.5)
              case "scale":
                  if let d = Double(val) { applyScale(d); saveConfig() }
@@ -1016,7 +1090,7 @@ index 394aab4..3d41613 100644
              case "bubblemode":
                  config.BubbleMode = val.isEmpty ? "always" : val; saveConfig()
              case "bubblestyle":
-@@ -2359,7 +2798,10 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2359,7 +2828,10 @@ final class PetController: NSObject, NSApplicationDelegate {
              case "soundalert":
                  config.SoundAlert = (val.lowercased() == "true" || val == "1"); saveConfig()
              case "language":
@@ -1028,7 +1102,7 @@ index 394aab4..3d41613 100644
              case "agylocale":
                  config.AgyDetectedLocale = val.lowercased(); saveConfig()
              case "snaptoagy":
-@@ -2386,7 +2828,11 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2386,7 +2858,11 @@ final class PetController: NSObject, NSApplicationDelegate {
                  if let sk = body["skin"] as? String, packs[sk] != nil { config.Skin = sk }
                  if let sc = body["scale"] as? Double { applyScale(sc) }
                  if let bm = body["bubbleMode"] as? String { config.BubbleMode = bm }
@@ -1041,7 +1115,7 @@ index 394aab4..3d41613 100644
                  if let aw = body["autoWalk"] as? Bool { config.AutoWalk = aw }
                  if let ef = body["eyeFollow"] as? Bool { config.EyeFollow = ef }
                  if let tm = body["topmost"] as? Bool { config.Topmost = tm; window.level = tm ? .floating : .normal }
-@@ -2406,16 +2852,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2406,16 +2882,14 @@ final class PetController: NSObject, NSApplicationDelegate {
  
      func healthSnapshot() -> [String: Any] {
          let lang = I18n.effectiveLanguage(config: config)
@@ -1061,7 +1135,7 @@ index 394aab4..3d41613 100644
                  "version": p.version
              ]
          }
-@@ -2431,6 +2875,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2431,6 +2905,7 @@ final class PetController: NSObject, NSApplicationDelegate {
              "displayName": dn,
              "visible": visible,
              "scale": config.Scale,
@@ -1069,7 +1143,7 @@ index 394aab4..3d41613 100644
              "bubbleMode": config.BubbleMode,
              "bubbleStyle": isDetailedStyle() ? "detailed" : "simple",
              "pinnedConversationId": config.PinnedConversationId,
-@@ -2529,8 +2974,8 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2529,8 +3004,8 @@ final class PetController: NSObject, NSApplicationDelegate {
      func performSelfUpdate() {
          guard !isUpdatingSelf, let dlUrl = URL(string: availableUpdateZipUrl) else { return }
          isUpdatingSelf = true
