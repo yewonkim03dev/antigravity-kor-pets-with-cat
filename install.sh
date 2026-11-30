@@ -9,7 +9,7 @@ PLUGIN_DIR="${ANTIGRAVITY_PET_DIR:-$HOME/.gemini/config/plugins/antigravity-pet}
 USER_PETS_DIR="${ANTIGRAVITY_USER_PETS_DIR:-$HOME/.antigravity-pet/pets}"
 PATCH_FILE="$SCRIPT_DIR/patches/macos-i18n-korean.patch"
 HYUJI_SRC="$SCRIPT_DIR/pets/hyuji"
-TESTED_UPSTREAM_COMMIT="1c3a680f0614cf69e93f9748c5e6910946334b58"
+TESTED_UPSTREAM_COMMIT="03d30d55c6ff7fe991af7325a521a5df59cc47bc"
 
 LANG_CODE="ko"
 SKIN_ID="hyuji"
@@ -149,6 +149,11 @@ if [[ "$DISABLE_ACCESSORY" == "true" ]]; then
     -H 'Content-Type: application/json' \
     -d '{"action":"accessory","value":"none"}' >/dev/null
 fi
+
+# Prevent upstream self-update from overwriting the local macOS Korean patch
+curl -fsS -X POST http://127.0.0.1:47821/control \
+  -H 'Content-Type: application/json' \
+  -d '{"action":"checkUpdatesOnStartup","value":"false"}' >/dev/null
 
 HEALTH_JSON="$(curl -fsS http://127.0.0.1:47821/health)"
 echo ""

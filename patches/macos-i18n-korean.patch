@@ -1,8 +1,8 @@
 diff --git a/app/AntigravityPet.swift b/app/AntigravityPet.swift
-index 9e3a539..480e62f 100644
+index 394aab4..3d41613 100644
 --- a/app/AntigravityPet.swift
 +++ b/app/AntigravityPet.swift
-@@ -98,6 +98,7 @@ struct ConvState {
+@@ -113,6 +113,7 @@ struct ConvState {
      let conversationId: String
      var state: String
      var message: String
@@ -10,7 +10,7 @@ index 9e3a539..480e62f 100644
      var title: String
      var updatedAt: Date
  }
-@@ -130,92 +131,241 @@ final class I18n {
+@@ -145,92 +146,241 @@ final class I18n {
          "flutter-dash": ("Flutter Dash", "Official Google Flutter & Dart blue bird mascot")
      ]
  
@@ -314,7 +314,7 @@ index 9e3a539..480e62f 100644
          return msg
      }
  }
-@@ -298,8 +448,8 @@ final class PetCanvasView: NSView {
+@@ -343,8 +493,8 @@ final class PetCanvasView: NSView {
          approvalHitRects.removeAll()
  
          if let pending = ctrl.currentApproval {
@@ -325,7 +325,7 @@ index 9e3a539..480e62f 100644
              let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
              let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
              let attrStr = NSAttributedString(string: title, attributes: attrs)
-@@ -319,8 +469,8 @@ final class PetCanvasView: NSView {
+@@ -364,8 +514,8 @@ final class PetCanvasView: NSView {
              drawPixelBox(rect: denyRect, fill: NSColor(calibratedRed: 0.94, green: 0.27, blue: 0.27, alpha: 1.0), border: NSColor(calibratedRed: 0.60, green: 0.11, blue: 0.11, alpha: 1.0), lineWidth: 1.5)
  
              let btnFont = NSFont.monospacedSystemFont(ofSize: 10.5, weight: .bold)
@@ -336,7 +336,7 @@ index 9e3a539..480e62f 100644
              allowStr.draw(in: NSRect(x: allowRect.minX + (btnW - allowStr.size().width) / 2.0, y: allowRect.minY + 3.0, width: btnW, height: 16.0))
              denyStr.draw(in: NSRect(x: denyRect.minX + (btnW - denyStr.size().width) / 2.0, y: denyRect.minY + 3.0, width: btnW, height: 16.0))
              approvalHitRects.append((allowRect, "allow"))
-@@ -329,10 +479,10 @@ final class PetCanvasView: NSView {
+@@ -374,10 +524,10 @@ final class PetCanvasView: NSView {
          }
  
          if ctrl.isUpdatingSelf || !ctrl.availableUpdateVersion.isEmpty {
@@ -349,7 +349,7 @@ index 9e3a539..480e62f 100644
              let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
              let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
              let attrStr = NSAttributedString(string: label, attributes: attrs)
-@@ -634,22 +784,40 @@ final class PetCanvasView: NSView {
+@@ -826,22 +976,40 @@ final class PetCanvasView: NSView {
          lastDragScreenX = dragStartScreen.x
          windowStartOrigin = win.frame.origin
          didDrag = false
@@ -395,7 +395,7 @@ index 9e3a539..480e62f 100644
      }
  
      private var pendingClickWork: DispatchWorkItem?
-@@ -657,11 +825,16 @@ final class PetCanvasView: NSView {
+@@ -849,11 +1017,16 @@ final class PetCanvasView: NSView {
      override func mouseUp(with event: NSEvent) {
          controller?.isDragging = false
          controller?.dragTargetAngle = 0
@@ -412,7 +412,7 @@ index 9e3a539..480e62f 100644
              controller?.overrideRow = PetAnimRow.jump.rawValue
              controller?.overrideUntil = Date().addingTimeInterval(0.6)
          } else {
-@@ -729,15 +902,24 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -921,15 +1094,24 @@ final class PetController: NSObject, NSApplicationDelegate {
      var walkDir: Int = 0
      var walkUntil: Date = .distantPast
      var nextWalkAt: Date = Date().addingTimeInterval(14)
@@ -437,7 +437,7 @@ index 9e3a539..480e62f 100644
      var bubbleExpanded: Bool = false
      var currentApproval: PendingApproval?
      var approvalQueue: [PendingApproval] = []
-@@ -752,6 +934,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -944,6 +1126,7 @@ final class PetController: NSObject, NSApplicationDelegate {
      let port: UInt16 = 47821
      var serverSocket: Int32 = -1
      var hotKeyRef: EventHotKeyRef?
@@ -445,7 +445,7 @@ index 9e3a539..480e62f 100644
      var httpBridgeToken: String = ""
      var availableUpdateVersion: String = ""
      var availableUpdateZipUrl: String = ""
-@@ -792,6 +975,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -986,6 +1169,7 @@ final class PetController: NSObject, NSApplicationDelegate {
          loadPetPacks()
          setupWindow()
          setupGlobalHotkey()
@@ -453,10 +453,14 @@ index 9e3a539..480e62f 100644
          startHttpServer()
  
          animTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
-@@ -807,6 +991,10 @@ final class PetController: NSObject, NSApplicationDelegate {
- 
-     func applicationWillTerminate(_ notification: Notification) {
-         saveConfig()
+@@ -1009,6 +1193,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+             UnregisterEventHotKey(hk)
+             hotKeyRef = nil
+         }
++        if let chk = callHotKeyRef {
++            UnregisterEventHotKey(chk)
++            callHotKeyRef = nil
++        }
 +        if let monitor = globalClickMonitor {
 +            NSEvent.removeMonitor(monitor)
 +            globalClickMonitor = nil
@@ -464,7 +468,7 @@ index 9e3a539..480e62f 100644
          if serverSocket >= 0 { Darwin.close(serverSocket) }
      }
  
-@@ -943,15 +1131,26 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1158,15 +1350,26 @@ final class PetController: NSObject, NSApplicationDelegate {
          saveConfig()
      }
  
@@ -492,7 +496,7 @@ index 9e3a539..480e62f 100644
          saveWindowPosition()
      }
  
-@@ -964,22 +1163,95 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1179,22 +1382,95 @@ final class PetController: NSObject, NSApplicationDelegate {
          }
      }
  
@@ -594,7 +598,7 @@ index 9e3a539..480e62f 100644
      }
  
      // MARK: Antigravity Lifecycle & Click-to-Jump
-@@ -1037,13 +1309,21 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1252,13 +1528,21 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func syncWindowSizeForBubbles() {
@@ -619,7 +623,7 @@ index 9e3a539..480e62f 100644
                  window.setFrame(f, display: true)
                  canvasView.frame = NSRect(origin: .zero, size: f.size)
              }
-@@ -1104,25 +1384,17 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1319,25 +1603,17 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func shortDetailedState(_ cs: ConvState, lang: String) -> String {
@@ -655,7 +659,7 @@ index 9e3a539..480e62f 100644
          }
      }
  
-@@ -1178,7 +1450,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1393,7 +1669,7 @@ final class PetController: NSObject, NSApplicationDelegate {
          if mode == "alerts" && st != "needs_input" && st != "blocked" && st != "ready" { return nil }
          guard let top = currentTopConversation() else { return nil }
          let lang = I18n.effectiveLanguage(config: config)
@@ -664,7 +668,7 @@ index 9e3a539..480e62f 100644
      }
  
      func parseHexColor(_ hex: String) -> NSColor? {
-@@ -1230,10 +1502,22 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1571,10 +1847,22 @@ final class PetController: NSObject, NSApplicationDelegate {
          let now = Date()
          var row = 0
          if isDragging {
@@ -687,7 +691,7 @@ index 9e3a539..480e62f 100644
          if now < overrideUntil, let ov = overrideRow {
              row = ov
          } else {
-@@ -1255,6 +1539,16 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1596,6 +1884,16 @@ final class PetController: NSObject, NSApplicationDelegate {
                  }
              }
          }
@@ -704,7 +708,7 @@ index 9e3a539..480e62f 100644
          let maxF = rowFrames[min(row, rowFrames.count - 1)]
          let frame = Int(animTime * 9.0) % max(1, maxF)
          return (row, frame)
-@@ -1296,7 +1590,9 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1643,7 +1941,9 @@ final class PetController: NSObject, NSApplicationDelegate {
          }
  
          if isDragging {
@@ -715,7 +719,7 @@ index 9e3a539..480e62f 100644
              let target = dragTargetAngle + dangle
              dragCurrentAngle += (target - dragCurrentAngle) * 0.35
              dragTargetAngle *= 0.78
-@@ -1309,7 +1605,55 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1656,7 +1956,55 @@ final class PetController: NSObject, NSApplicationDelegate {
              dragScaleY += (1.0 - dragScaleY) * 0.35
          }
  
@@ -772,7 +776,7 @@ index 9e3a539..480e62f 100644
              // 待机散步
              if config.AutoWalk && !fullscreenPeekActive && !hiddenByFullscreen && dockSide.isEmpty {
                  if walkDir != 0 && now < walkUntil {
-@@ -1356,7 +1700,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1703,7 +2051,7 @@ final class PetController: NSObject, NSApplicationDelegate {
  
          if visible {
              // 全屏应用避让、关键提醒贴边出现与 Antigravity 窗口边缘吸附
@@ -781,7 +785,7 @@ index 9e3a539..480e62f 100644
                  let fs = isOtherAppFullscreen()
                  let urgent = (st == "ready" || st == "needs_input" || st == "blocked" || currentApproval != nil)
                  if fs {
-@@ -1390,7 +1734,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1737,7 +2085,7 @@ final class PetController: NSObject, NSApplicationDelegate {
                      }
                      window.alphaValue = 1.0
                  }
@@ -790,7 +794,7 @@ index 9e3a539..480e62f 100644
                  if fullscreenPeekActive {
                      if let saved = savedNormalOrigin { window.setFrameOrigin(saved) }
                      fullscreenPeekActive = false
-@@ -1488,14 +1832,19 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1835,14 +2183,19 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func isOtherAppFullscreen() -> Bool {
@@ -815,7 +819,7 @@ index 9e3a539..480e62f 100644
              if let boundsDict = info[kCGWindowBounds as String] as? [String: Any],
                 let w = boundsDict["Width"] as? CGFloat,
                 let h = boundsDict["Height"] as? CGFloat {
-@@ -1529,59 +1878,136 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1876,59 +2229,136 @@ final class PetController: NSObject, NSApplicationDelegate {
      func showContextMenu(with event: NSEvent, in view: NSView) {
          let menu = NSMenu()
          let lang = I18n.effectiveLanguage(config: config)
@@ -962,7 +966,7 @@ index 9e3a539..480e62f 100644
      @objc func menuDockLeft() {
          dockSide = "left"; dockPeekOut = false
          dockIgnoreHoverUntil = Date().addingTimeInterval(0.7)
-@@ -1638,14 +2064,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1985,14 +2415,14 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func showQuickDispatchWindow() {
@@ -983,7 +987,7 @@ index 9e3a539..480e62f 100644
          alert.accessoryView = input
          NSApp.activate(ignoringOtherApps: true)
          if alert.runModal() == .alertFirstButtonReturn {
-@@ -1826,11 +2252,12 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2187,11 +2617,12 @@ final class PetController: NSObject, NSApplicationDelegate {
              let cid = (body["conversationId"] as? String) ?? "default"
              let st = ((body["state"] as? String) ?? "idle").lowercased()
              let msg = (body["message"] as? String) ?? ""
@@ -997,7 +1001,7 @@ index 9e3a539..480e62f 100644
              if cid != "default" { lastConvId = cid }
              activeConvId = cid
              if !title.isEmpty { activeTitle = title }
-@@ -1904,6 +2331,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2276,6 +2707,14 @@ final class PetController: NSObject, NSApplicationDelegate {
                  walkUntil = Date().addingTimeInterval(3.5)
              case "scale":
                  if let d = Double(val) { applyScale(d); saveConfig() }
@@ -1012,7 +1016,7 @@ index 9e3a539..480e62f 100644
              case "bubblemode":
                  config.BubbleMode = val.isEmpty ? "always" : val; saveConfig()
              case "bubblestyle":
-@@ -1930,7 +2365,10 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2359,7 +2798,10 @@ final class PetController: NSObject, NSApplicationDelegate {
              case "soundalert":
                  config.SoundAlert = (val.lowercased() == "true" || val == "1"); saveConfig()
              case "language":
@@ -1024,7 +1028,7 @@ index 9e3a539..480e62f 100644
              case "agylocale":
                  config.AgyDetectedLocale = val.lowercased(); saveConfig()
              case "snaptoagy":
-@@ -1955,7 +2393,11 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2386,7 +2828,11 @@ final class PetController: NSObject, NSApplicationDelegate {
                  if let sk = body["skin"] as? String, packs[sk] != nil { config.Skin = sk }
                  if let sc = body["scale"] as? Double { applyScale(sc) }
                  if let bm = body["bubbleMode"] as? String { config.BubbleMode = bm }
@@ -1037,7 +1041,7 @@ index 9e3a539..480e62f 100644
                  if let aw = body["autoWalk"] as? Bool { config.AutoWalk = aw }
                  if let ef = body["eyeFollow"] as? Bool { config.EyeFollow = ef }
                  if let tm = body["topmost"] as? Bool { config.Topmost = tm; window.level = tm ? .floating : .normal }
-@@ -1975,16 +2417,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2406,16 +2852,14 @@ final class PetController: NSObject, NSApplicationDelegate {
  
      func healthSnapshot() -> [String: Any] {
          let lang = I18n.effectiveLanguage(config: config)
@@ -1057,7 +1061,7 @@ index 9e3a539..480e62f 100644
                  "version": p.version
              ]
          }
-@@ -2000,6 +2440,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2431,6 +2875,7 @@ final class PetController: NSObject, NSApplicationDelegate {
              "displayName": dn,
              "visible": visible,
              "scale": config.Scale,
@@ -1065,7 +1069,7 @@ index 9e3a539..480e62f 100644
              "bubbleMode": config.BubbleMode,
              "bubbleStyle": isDetailedStyle() ? "detailed" : "simple",
              "pinnedConversationId": config.PinnedConversationId,
-@@ -2088,8 +2529,8 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2529,8 +2974,8 @@ final class PetController: NSObject, NSApplicationDelegate {
      func performSelfUpdate() {
          guard !isUpdatingSelf, let dlUrl = URL(string: availableUpdateZipUrl) else { return }
          isUpdatingSelf = true
