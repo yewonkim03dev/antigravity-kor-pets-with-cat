@@ -7,9 +7,11 @@
 Google Antigravity용 오픈소스 데스크톱 펫 플러그인 [`Wlaeg/antigravity-pet`](https://github.com/Wlaeg/antigravity-pet)을 **한국어 말풍선·메뉴**와 **16방향 마우스 시선 보정이 완료된 흑백 고양이 `휴지(hyuji)`**로 한 번에 세팅할 수 있는 저장소입니다.
 
 ### 이 저장소가 해결하는 것
-1. **macOS 한국어 말풍선·우클릭 메뉴 패치 (`patches/macos-i18n-korean.patch`)**
+1. **macOS 한국어 말풍선·우클릭 메뉴 & 편의 기능 패치 (`patches/macos-i18n-korean.patch`)**
    - `Wlaeg/antigravity-pet` v4.6.0 기준 Windows 앱에는 11개 언어 지원이 포함되어 있으나, macOS 네이티브 앱(`AntigravityPet.swift`)은 중국어 문구가 그대로 노출되는 문제가 있습니다.
    - Windows 버전과 동일한 **11개 언어(`ko`, `en`, `ja`, `zh`, `zh-tw`, `fr`, `de`, `hi`, `th`, `es`, `es-mx`)** 말풍선(`생각 중`, `읽기 <파일명>`, `수정 <파일명>`, `명령 실행 중`, `결과 정리 중`, `✓ 완료 · 클릭` 등), 우클릭 메뉴, 승인/업데이트/빠른 작업 창 다국어 지원 및 말풍선 너비 자동 확장을 macOS 앱에 적용합니다.
+   - **커서 위치로 불러오기**: 화면 어디든 **`⌃ + ⌥ + 클릭`** 또는 커서를 두고 **`⌥ + ⌘ + G`**를 누르면 휴지가 달리기 모션으로 해당 위치까지 달려옵니다(추가 macOS 권한 불필요). 좌우로 드래그할 때도 방향에 맞춰 달리기 모션이 나옵니다.
+   - **우클릭 펫 크기(px) 변경**: 펫 우클릭 → **`펫 크기 (현재 px)`**에서 기본 `140px` 기준 작은/큰 프리셋(`70px`·`100px`·`120px`·`140px`·`180px`·`220px`·`280px`), `±20px` 미세 조정, `직접 입력 (px)`(`48~420px`)으로 즉시 크기를 바꿀 수 있습니다.
    - `build.sh` 실행 시 컴파일 도중 훅이 구버전 앱을 먼저 재실행해 새 바이너리로 교체되지 않는 macOS 레이스 컨디션도 함께 수정합니다.
 2. **시선 각도 보정 완료된 고양이 펫 `휴지(hyuji)` (`pets/hyuji/`)**
    - Codex 펫 스프라이트 시트(`1536×2288`, `8×11`)는 16방향 시선 프레임(9~10행)이 **12시 기준 시계방향**인 반면, Antigravity Pet은 **3시 기준 시계방향**을 사용해 시선이 90° 어긋납니다.
@@ -123,6 +125,8 @@ If the user also wants to import a custom pet from `~/.codex/pets/<pet-id>/`:
 ### Step 4: Final Handover Checklist for the User
 When reporting completion to the user, always include:
 - **표시/숨기기 단축키**: macOS **`⌥ + ⌘ + P`** (`Option + Command + P`) / Windows **`Win + Alt + P`** *(Dock/작업표시줄 아이콘이 없는 것이 정상입니다)*
+- **커서로 불러오기 (macOS)**: **`⌃ + ⌥ + 클릭`** 또는 커서 위치에서 **`⌥ + ⌘ + G`** (달리기 모션으로 이동)
+- **펫 크기(px) 변경 (macOS)**: 펫 **우클릭 → `펫 크기 (140px)`**에서 `70px`~`280px` 프리셋, `±20px`, `직접 입력 (px)` 선택
 - **설정 열기**: 펫 **우클릭** (한국어 메뉴) 또는 Antigravity 우측 상단 `...` 메뉴 → **Desktop Pet Settings**
 - **Antigravity 1회 재시작 권장**: 새로 등록된 라이프사이클 훅(`antigravity-pet-sync`)과 MCP 서버가 완전히 적용되도록 Antigravity를 한 번 종료 후 다시 실행해 테스트하세요.
 - **macOS 실행 차단 시**: **시스템 설정 → 개인정보 보호 및 보안** 하단에서 실행 허용 후 `./build.sh --launch` 재실행.

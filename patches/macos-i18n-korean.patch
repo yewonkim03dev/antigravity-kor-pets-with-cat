@@ -1,5 +1,5 @@
 diff --git a/app/AntigravityPet.swift b/app/AntigravityPet.swift
-index 9e3a539..2a22f48 100644
+index 9e3a539..a65e0b5 100644
 --- a/app/AntigravityPet.swift
 +++ b/app/AntigravityPet.swift
 @@ -98,6 +98,7 @@ struct ConvState {
@@ -10,7 +10,7 @@ index 9e3a539..2a22f48 100644
      var title: String
      var updatedAt: Date
  }
-@@ -130,92 +131,232 @@ final class I18n {
+@@ -130,92 +131,241 @@ final class I18n {
          "flutter-dash": ("Flutter Dash", "Official Google Flutter & Dart blue bird mascot")
      ]
  
@@ -165,6 +165,15 @@ index 9e3a539..2a22f48 100644
 +        "menu.dockLeft": ["左贴边隐藏", "貼靠左側", "Dock Left", "Ancrer à gauche", "Links andocken", "左に固定", "왼쪽 고정", "बाएँ डॉक करें", "ชิดขอบซ้าย", "Acoplar a la izquierda", "Acoplar a la izquierda"],
 +        "menu.dockRight": ["右贴边隐藏", "貼靠右側", "Dock Right", "Ancrer à droite", "Rechts andocken", "右に固定", "오른쪽 고정", "दाएँ डॉक करें", "ชิดขอบขวา", "Acoplar a la derecha", "Acoplar a la derecha"],
 +        "menu.settings": ["设置 (Antigravity 面板)...", "設定 (Antigravity 面板)...", "Settings (Antigravity)...", "Paramètres (Antigravity)...", "Einstellungen (Antigravity)...", "設定 (Antigravity)...", "설정 (Antigravity 패널)...", "सेटिंग्स (Antigravity)...", "การตั้งค่า (Antigravity)...", "Configuración (Antigravity)...", "Configuración (Antigravity)..."],
++        "menu.sizePrefix": ["宠物大小 (%dpx)", "寵物大小 (%dpx)", "Pet Size (%dpx)", "Taille (%dpx)", "Größe (%dpx)", "ペットサイズ (%dpx)", "펫 크기 (%dpx)", "आकार (%dpx)", "ขนาด (%dpx)", "Tamaño (%dpx)", "Tamaño (%dpx)"],
++        "menu.sizeDefault": ["%dpx (默认)", "%dpx (預設)", "%dpx (Default)", "%dpx (Défaut)", "%dpx (Standard)", "%dpx (標準)", "%dpx (기본)", "%dpx (डिफ़ॉल्ट)", "%dpx (ค่าเริ่มต้น)", "%dpx (Predeterminado)", "%dpx (Predeterminado)"],
++        "menu.sizeSmaller": ["-20px 缩小", "-20px 縮小", "-20px Smaller", "-20px Plus petit", "-20px Kleiner", "-20px 小さく", "-20px 작게", "-20px छोटा", "-20px เล็กลง", "-20px Más pequeño", "-20px Más pequeño"],
++        "menu.sizeLarger": ["+20px 放大", "+20px 放大", "+20px Larger", "+20px Plus grand", "+20px Größer", "+20px 大きく", "+20px 크게", "+20px बड़ा", "+20px ใหญ่ขึ้น", "+20px Más grande", "+20px Más grande"],
++        "menu.sizeCustom": ["自定义像素 (px)...", "自訂像素 (px)...", "Custom Size (px)...", "Taille personnalisée (px)...", "Benutzerdefiniert (px)...", "カスタムサイズ (px)...", "직접 입력 (px)...", "कस्टम आकार (px)...", "กำหนดเอง (px)...", "Tamaño personalizado (px)...", "Tamaño personalizado (px)..."],
++        "size.dialogTitle": ["设置宠物大小 (px)", "設定寵物大小 (px)", "Set Pet Size (px)", "Définir la taille (px)", "Größe festlegen (px)", "ペットのサイズ設定 (px)", "펫 크기 설정 (px)", "पालतू का आकार (px)", "ตั้งค่าขนาด (px)", "Establecer tamaño (px)", "Establecer tamaño (px)"],
++        "size.dialogSubtitle": ["输入宽度像素 (48 ~ 420，默认 140)：", "輸入寬度像素 (48 ~ 420，預設 140)：", "Enter width in pixels (48 ~ 420, default 140):", "Largeur en pixels (48 ~ 420, défaut 140) :", "Breite in Pixeln (48 ~ 420, Standard 140):", "幅をピクセルで入力 (48 ~ 420、標準 140)：", "가로 픽셀 크기를 입력하세요 (48 ~ 420, 기본 140):", "चौड़ाई पिक्सेल में दर्ज करें (48 ~ 420, डिफ़ॉल्ट 140):", "ป้อนความกว้างเป็นพิกเซล (48 ~ 420, ค่าเริ่มต้น 140):", "Ingresa el ancho en píxeles (48 ~ 420, predeterminado 140):", "Ingresa el ancho en píxeles (48 ~ 420, predeterminado 140):"],
++        "size.apply": ["应用", "套用", "Apply", "Appliquer", "Anwenden", "適用", "적용", "लागू करें", "ใช้", "Aplicar", "Aplicar"],
++        "menu.callHint": ["召唤到光标 (⌥⌘G / ⌃⌥点击)", "召喚到游標 (⌥⌘G / ⌃⌥點擊)", "Call to Cursor (⌥⌘G / ⌃⌥Click)", "Appeler au curseur (⌥⌘G / ⌃⌥Clic)", "Zum Cursor rufen (⌥⌘G / ⌃⌥Klick)", "カーソルへ呼ぶ (⌥⌘G / ⌃⌥クリック)", "커서로 부르기 (⌥⌘G / ⌃⌥클릭)", "कर्सर पर बुलाएं (⌥⌘G / ⌃⌥क्लिक)", "เรียกมาที่เคอร์เซอร์ (⌥⌘G / ⌃⌥คลิก)", "Llamar al cursor (⌥⌘G / ⌃⌥Clic)", "Llamar al cursor (⌥⌘G / ⌃⌥Clic)"],
 +        "menu.hide": ["隐藏桌宠 (⌥⌘P)", "隱藏桌寵 (⌥⌘P)", "Hide (⌥⌘P)", "Masquer (⌥⌘P)", "Ausblenden (⌥⌘P)", "非表示 (⌥⌘P)", "숨기기 (⌥⌘P)", "छुपाएं (⌥⌘P)", "ซ่อนสัตว์เลี้ยง (⌥⌘P)", "Ocultar (⌥⌘P)", "Ocultar (⌥⌘P)"],
 +        "menu.quit": ["退出桌宠", "結束桌寵", "Quit Pet", "Quitter", "Beenden", "終了", "종료", "बाहर निकलें", "ออกจากโปรแกรม", "Salir", "Salir"],
 +        "approval.prefix": ["⚠ 审批请求: ", "⚠ 審批請求: ", "⚠ Approve: ", "⚠ Approuver : ", "⚠ Freigabe: ", "⚠ 承認依頼: ", "⚠ 승인 요청: ", "⚠ स्वीकृति: ", "⚠ อนุมัติ: ", "⚠ Aprobar: ", "⚠ Aprobar: "],
@@ -305,7 +314,7 @@ index 9e3a539..2a22f48 100644
          return msg
      }
  }
-@@ -298,8 +439,8 @@ final class PetCanvasView: NSView {
+@@ -298,8 +448,8 @@ final class PetCanvasView: NSView {
          approvalHitRects.removeAll()
  
          if let pending = ctrl.currentApproval {
@@ -316,7 +325,7 @@ index 9e3a539..2a22f48 100644
              let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
              let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
              let attrStr = NSAttributedString(string: title, attributes: attrs)
-@@ -319,8 +460,8 @@ final class PetCanvasView: NSView {
+@@ -319,8 +469,8 @@ final class PetCanvasView: NSView {
              drawPixelBox(rect: denyRect, fill: NSColor(calibratedRed: 0.94, green: 0.27, blue: 0.27, alpha: 1.0), border: NSColor(calibratedRed: 0.60, green: 0.11, blue: 0.11, alpha: 1.0), lineWidth: 1.5)
  
              let btnFont = NSFont.monospacedSystemFont(ofSize: 10.5, weight: .bold)
@@ -327,7 +336,7 @@ index 9e3a539..2a22f48 100644
              allowStr.draw(in: NSRect(x: allowRect.minX + (btnW - allowStr.size().width) / 2.0, y: allowRect.minY + 3.0, width: btnW, height: 16.0))
              denyStr.draw(in: NSRect(x: denyRect.minX + (btnW - denyStr.size().width) / 2.0, y: denyRect.minY + 3.0, width: btnW, height: 16.0))
              approvalHitRects.append((allowRect, "allow"))
-@@ -329,10 +470,10 @@ final class PetCanvasView: NSView {
+@@ -329,10 +479,10 @@ final class PetCanvasView: NSView {
          }
  
          if ctrl.isUpdatingSelf || !ctrl.availableUpdateVersion.isEmpty {
@@ -340,7 +349,204 @@ index 9e3a539..2a22f48 100644
              let font = NSFont.monospacedSystemFont(ofSize: 11.0, weight: .bold)
              let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
              let attrStr = NSAttributedString(string: label, attributes: attrs)
-@@ -1039,11 +1180,18 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -647,7 +797,13 @@ final class PetCanvasView: NSView {
+             didDrag = true
+             win.setFrameOrigin(NSPoint(x: windowStartOrigin.x + dx, y: windowStartOrigin.y + dy))
+             controller?.isDragging = true
+-            controller?.dragTargetAngle = max(-22.0, min(22.0, -vx * 0.85))
++            if abs(vx) >= 2.2 {
++                controller?.dragMoveDir = vx > 0 ? 1 : -1
++                controller?.dragMoveUntil = Date().addingTimeInterval(0.18)
++                controller?.dragTargetAngle = max(-8.0, min(8.0, -vx * 0.25))
++            } else {
++                controller?.dragTargetAngle = max(-22.0, min(22.0, -vx * 0.85))
++            }
+             needsDisplay = true
+         }
+     }
+@@ -657,6 +813,8 @@ final class PetCanvasView: NSView {
+     override func mouseUp(with event: NSEvent) {
+         controller?.isDragging = false
+         controller?.dragTargetAngle = 0
++        controller?.dragMoveDir = 0
++        controller?.dragMoveUntil = .distantPast
+         if didDrag {
+             pendingClickWork?.cancel()
+             pendingClickWork = nil
+@@ -734,10 +892,17 @@ final class PetController: NSObject, NSApplicationDelegate {
+     var lastSoundAt: Date = .distantPast
+     var visible: Bool = true
+     var isDragging: Bool = false
++    var dragMoveDir: Int = 0
++    var dragMoveUntil: Date = .distantPast
+     var dragTargetAngle: CGFloat = 0
+     var dragCurrentAngle: CGFloat = 0
+     var dragScaleX: CGFloat = 1.0
+     var dragScaleY: CGFloat = 1.0
++    var moveTargetOrigin: NSPoint? = nil
++    var moveTargetDir: Int = 0
++    var lastCallTriggerAt: Date = .distantPast
++    var wasLeftMouseDown: Bool = false
++    var globalClickMonitor: Any? = nil
+     var bubbleExpanded: Bool = false
+     var currentApproval: PendingApproval?
+     var approvalQueue: [PendingApproval] = []
+@@ -752,6 +917,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+     let port: UInt16 = 47821
+     var serverSocket: Int32 = -1
+     var hotKeyRef: EventHotKeyRef?
++    var callHotKeyRef: EventHotKeyRef?
+     var httpBridgeToken: String = ""
+     var availableUpdateVersion: String = ""
+     var availableUpdateZipUrl: String = ""
+@@ -792,6 +958,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+         loadPetPacks()
+         setupWindow()
+         setupGlobalHotkey()
++        setupGlobalClickMonitor()
+         startHttpServer()
+ 
+         animTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
+@@ -807,6 +974,10 @@ final class PetController: NSObject, NSApplicationDelegate {
+ 
+     func applicationWillTerminate(_ notification: Notification) {
+         saveConfig()
++        if let monitor = globalClickMonitor {
++            NSEvent.removeMonitor(monitor)
++            globalClickMonitor = nil
++        }
+         if serverSocket >= 0 { Darwin.close(serverSocket) }
+     }
+ 
+@@ -943,15 +1114,26 @@ final class PetController: NSObject, NSApplicationDelegate {
+         saveConfig()
+     }
+ 
++    func currentSpriteWidthPx() -> Int {
++        return Int((140.0 * config.Scale).rounded())
++    }
++
++    func applySizePx(_ targetPx: Int) {
++        let clampedPx = min(420, max(48, targetPx))
++        applyScale(Double(clampedPx) / 140.0)
++    }
++
+     func applyScale(_ newScale: Double) {
+         let clamped = min(3.0, max(0.33, newScale))
+-        let s = (clamped * 100.0).rounded() / 100.0
++        let s = (clamped * 10000.0).rounded() / 10000.0
+         config.Scale = s
+         let oldFrame = window.frame
+         let sz = windowSizeForScale(s)
+         let newOrigin = NSPoint(x: oldFrame.midX - sz.width / 2.0, y: oldFrame.minY)
+         window.setFrame(NSRect(origin: newOrigin, size: sz), display: true)
+         canvasView.frame = NSRect(origin: .zero, size: sz)
++        syncWindowSizeForBubbles()
++        canvasView.needsDisplay = true
+         saveWindowPosition()
+     }
+ 
+@@ -964,22 +1146,93 @@ final class PetController: NSObject, NSApplicationDelegate {
+         }
+     }
+ 
+-    // MARK: Global Hotkey (Option + Command + P)
++    // MARK: Global Hotkeys (Option+Command+P Toggle, Option+Command+G Call, Control+Option+Click Call)
+ 
+     func setupGlobalHotkey() {
+         var eventType = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+         let selfPtr = Unmanaged.passUnretained(self).toOpaque()
+-        InstallEventHandler(GetApplicationEventTarget(), { (_, _, userData) -> OSStatus in
+-            guard let ptr = userData else { return noErr }
++        InstallEventHandler(GetApplicationEventTarget(), { (_, event, userData) -> OSStatus in
++            guard let ptr = userData, let ev = event else { return noErr }
+             let ctrl = Unmanaged<PetController>.fromOpaque(ptr).takeUnretainedValue()
++            var hkID = EventHotKeyID()
++            GetEventParameter(
++                ev,
++                EventParamName(kEventParamDirectObject),
++                EventParamType(typeEventHotKeyID),
++                nil,
++                MemoryLayout<EventHotKeyID>.size,
++                nil,
++                &hkID
++            )
+             DispatchQueue.main.async {
+-                ctrl.setPetVisible(!ctrl.visible)
++                if hkID.id == 2 {
++                    ctrl.callPetToCursor()
++                } else {
++                    ctrl.setPetVisible(!ctrl.visible)
++                }
+             }
+             return noErr
+         }, 1, &eventType, selfPtr, nil)
+ 
+-        var hotKeyID = EventHotKeyID(signature: 0x41504554, id: 1) // 'APET'
+-        RegisterEventHotKey(UInt32(kVK_ANSI_P), UInt32(optionKey | cmdKey), hotKeyID, GetApplicationEventTarget(), 0, &hotKeyRef)
++        let toggleKeyID = EventHotKeyID(signature: 0x41504554, id: 1) // 'APET' toggle visibility
++        RegisterEventHotKey(UInt32(kVK_ANSI_P), UInt32(optionKey | cmdKey), toggleKeyID, GetApplicationEventTarget(), 0, &hotKeyRef)
++
++        let callKeyID = EventHotKeyID(signature: 0x41504554, id: 2) // 'APET' call to cursor
++        RegisterEventHotKey(UInt32(kVK_ANSI_G), UInt32(optionKey | cmdKey), callKeyID, GetApplicationEventTarget(), 0, &callHotKeyRef)
++    }
++
++    func setupGlobalClickMonitor() {
++        globalClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: .leftMouseDown) { [weak self] ev in
++            let mods = ev.modifierFlags.intersection([.control, .option, .command, .shift])
++            if mods == [.control, .option] {
++                DispatchQueue.main.async {
++                    self?.callPetToCursor()
++                }
++            }
++        }
++    }
++
++    func callPetToPoint(_ targetPoint: NSPoint) {
++        let now = Date()
++        if now.timeIntervalSince(lastCallTriggerAt) < 0.2 { return }
++        lastCallTriggerAt = now
++
++        if !visible { setPetVisible(true) }
++        if !dockSide.isEmpty {
++            dockSide = ""
++            dockPeekOut = false
++        }
++        walkDir = 0
++        overrideRow = nil
++        overrideUntil = .distantPast
++
++        let targetScreen = NSScreen.screens.first { $0.frame.contains(targetPoint) } ?? NSScreen.main
++        let vis = targetScreen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
++        let winSize = window.frame.size
++        let spriteHalfH = 76.0 * CGFloat(config.Scale)
++        var tx = targetPoint.x - winSize.width / 2.0
++        var ty = targetPoint.y - (12.0 + spriteHalfH)
++        tx = max(vis.minX + 6.0, min(vis.maxX - winSize.width - 6.0, tx))
++        ty = max(vis.minY + 6.0, min(vis.maxY - winSize.height - 6.0, ty))
++
++        let dx = tx - window.frame.origin.x
++        let dy = ty - window.frame.origin.y
++        if hypot(dx, dy) < 12.0 {
++            moveTargetOrigin = nil
++            moveTargetDir = 0
++            overrideRow = PetAnimRow.wave.rawValue
++            overrideUntil = now.addingTimeInterval(0.75)
++            canvasView.needsDisplay = true
++            return
++        }
++
++        moveTargetOrigin = NSPoint(x: tx, y: ty)
++        moveTargetDir = dx >= 0 ? 1 : -1
++        canvasView.needsDisplay = true
++    }
++
++    func callPetToCursor() {
++        callPetToPoint(NSEvent.mouseLocation)
+     }
+ 
+     // MARK: Antigravity Lifecycle & Click-to-Jump
+@@ -1039,11 +1292,18 @@ final class PetController: NSObject, NSApplicationDelegate {
      func syncWindowSizeForBubbles() {
          let baseSz = windowSizeForScale(config.Scale)
          if !isDetailedStyle() || config.BubbleMode == "off" {
@@ -362,7 +568,7 @@ index 9e3a539..2a22f48 100644
                  window.setFrame(f, display: true)
                  canvasView.frame = NSRect(origin: .zero, size: f.size)
              }
-@@ -1104,25 +1252,17 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1104,25 +1364,17 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func shortDetailedState(_ cs: ConvState, lang: String) -> String {
@@ -398,7 +604,7 @@ index 9e3a539..2a22f48 100644
          }
      }
  
-@@ -1178,7 +1318,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1178,7 +1430,7 @@ final class PetController: NSObject, NSApplicationDelegate {
          if mode == "alerts" && st != "needs_input" && st != "blocked" && st != "ready" { return nil }
          guard let top = currentTopConversation() else { return nil }
          let lang = I18n.effectiveLanguage(config: config)
@@ -407,7 +613,84 @@ index 9e3a539..2a22f48 100644
      }
  
      func parseHexColor(_ hex: String) -> NSColor? {
-@@ -1529,59 +1669,68 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1230,10 +1482,22 @@ final class PetController: NSObject, NSApplicationDelegate {
+         let now = Date()
+         var row = 0
+         if isDragging {
++            if dragMoveDir != 0 && now < dragMoveUntil {
++                let dRow = dragMoveDir > 0 ? PetAnimRow.walkRight.rawValue : PetAnimRow.walkLeft.rawValue
++                let maxF = rowFrames[dRow]
++                let frame = Int(animTime * 12.0) % max(1, maxF)
++                return (dRow, frame)
++            }
+             let maxF = rowFrames[PetAnimRow.jump.rawValue]
+             let frame = Int(animTime * 12.0) % max(1, maxF)
+             return (PetAnimRow.jump.rawValue, frame)
+         }
++        if moveTargetOrigin != nil {
++            let runRow = moveTargetDir < 0 ? PetAnimRow.walkLeft.rawValue : PetAnimRow.walkRight.rawValue
++            let maxF = rowFrames[runRow]
++            let frame = Int(animTime * 13.0) % max(1, maxF)
++            return (runRow, frame)
++        }
+         if now < overrideUntil, let ov = overrideRow {
+             row = ov
+         } else {
+@@ -1296,7 +1560,9 @@ final class PetController: NSObject, NSApplicationDelegate {
+         }
+ 
+         if isDragging {
+-            let dangle = CGFloat(sin(animTime * 7.0) * 3.5)
++            moveTargetOrigin = nil
++            moveTargetDir = 0
++            let dangle = (dragMoveDir != 0 && now < dragMoveUntil) ? CGFloat(0.0) : CGFloat(sin(animTime * 7.0) * 3.5)
+             let target = dragTargetAngle + dangle
+             dragCurrentAngle += (target - dragCurrentAngle) * 0.35
+             dragTargetAngle *= 0.78
+@@ -1309,7 +1575,41 @@ final class PetController: NSObject, NSApplicationDelegate {
+             dragScaleY += (1.0 - dragScaleY) * 0.35
+         }
+ 
+-        if st == "idle" {
++        // Passive Control+Option+Click fallback detection (zero permissions required)
++        let leftDown = (NSEvent.pressedMouseButtons & 1) != 0
++        if leftDown && !wasLeftMouseDown && !isDragging {
++            let mods = NSEvent.modifierFlags.intersection([.control, .option, .command, .shift])
++            if mods == [.control, .option] {
++                callPetToCursor()
++            }
++        }
++        wasLeftMouseDown = leftDown
++
++        // Running toward called target point (Control+Option+Click or Option+Command+G)
++        if !isDragging, let target = moveTargetOrigin {
++            let cur = window.frame.origin
++            let dx = target.x - cur.x
++            let dy = target.y - cur.y
++            let dist = hypot(dx, dy)
++            let speed = 240.0 * CGFloat(max(0.75, min(1.5, config.Scale)))
++            let step = speed * CGFloat(dt)
++            if dist <= step + 2.0 {
++                window.setFrameOrigin(target)
++                moveTargetOrigin = nil
++                moveTargetDir = 0
++                nextWalkAt = now.addingTimeInterval(Double.random(in: 14...24))
++                overrideRow = PetAnimRow.jump.rawValue
++                overrideUntil = now.addingTimeInterval(0.45)
++                saveWindowPosition()
++            } else {
++                let nx = cur.x + (dx / dist) * step
++                let ny = cur.y + (dy / dist) * step
++                window.setFrameOrigin(NSPoint(x: nx, y: ny))
++                if abs(dx) > 1.0 { moveTargetDir = dx >= 0 ? 1 : -1 }
++            }
++            walkDir = 0
++            lookIndex = -1
++        } else if st == "idle" {
+             // 待机散步
+             if config.AutoWalk && !fullscreenPeekActive && !hiddenByFullscreen && dockSide.isEmpty {
+                 if walkDir != 0 && now < walkUntil {
+@@ -1529,59 +1829,136 @@ final class PetController: NSObject, NSApplicationDelegate {
      func showContextMenu(with event: NSEvent, in view: NSView) {
          let menu = NSMenu()
          let lang = I18n.effectiveLanguage(config: config)
@@ -435,6 +718,45 @@ index 9e3a539..2a22f48 100644
          menu.addItem(skinRoot)
  
 -        let openItem = NSMenuItem(title: isEn ? "Open Active Chat" : "打开关联对话", action: #selector(menuOpenChat), keyEquivalent: "")
++        let curPx = currentSpriteWidthPx()
++        let sizeMenu = NSMenu()
++        let sizePresets = [70, 100, 120, 140, 180, 220, 280]
++        for px in sizePresets {
++            let label = (px == 140)
++                ? String(format: I18n.ui("menu.sizeDefault", lang: lang), px)
++                : "\(px)px"
++            let mi = NSMenuItem(title: label, action: #selector(menuSelectSizePx(_:)), keyEquivalent: "")
++            mi.tag = px
++            mi.state = (abs(curPx - px) <= 1) ? .on : .off
++            mi.target = self
++            sizeMenu.addItem(mi)
++        }
++        sizeMenu.addItem(.separator())
++        let smallerItem = NSMenuItem(title: I18n.ui("menu.sizeSmaller", lang: lang), action: #selector(menuStepSizePx(_:)), keyEquivalent: "")
++        smallerItem.tag = -20
++        smallerItem.target = self
++        sizeMenu.addItem(smallerItem)
++
++        let largerItem = NSMenuItem(title: I18n.ui("menu.sizeLarger", lang: lang), action: #selector(menuStepSizePx(_:)), keyEquivalent: "")
++        largerItem.tag = 20
++        largerItem.target = self
++        sizeMenu.addItem(largerItem)
++
++        sizeMenu.addItem(.separator())
++        let customSizeItem = NSMenuItem(title: I18n.ui("menu.sizeCustom", lang: lang), action: #selector(menuCustomSizePx), keyEquivalent: "")
++        customSizeItem.target = self
++        sizeMenu.addItem(customSizeItem)
++
++        let sizeRoot = NSMenuItem(title: String(format: I18n.ui("menu.sizePrefix", lang: lang), curPx), action: nil, keyEquivalent: "")
++        sizeRoot.submenu = sizeMenu
++        menu.addItem(sizeRoot)
++
++        let callHintItem = NSMenuItem(title: I18n.ui("menu.callHint", lang: lang), action: nil, keyEquivalent: "")
++        callHintItem.isEnabled = false
++        menu.addItem(callHintItem)
++
++        menu.addItem(.separator())
++
 +        let openItem = NSMenuItem(title: I18n.ui("menu.openChat", lang: lang), action: #selector(menuOpenChat), keyEquivalent: "")
          openItem.target = self
          menu.addItem(openItem)
@@ -483,10 +805,39 @@ index 9e3a539..2a22f48 100644
 +        canvasView.needsDisplay = true
 +    }
 +
++    @objc func menuSelectSizePx(_ sender: NSMenuItem) {
++        applySizePx(sender.tag)
++    }
++
++    @objc func menuStepSizePx(_ sender: NSMenuItem) {
++        applySizePx(currentSpriteWidthPx() + sender.tag)
++    }
++
++    @objc func menuCustomSizePx() {
++        let lang = I18n.effectiveLanguage(config: config)
++        let alert = NSAlert()
++        alert.messageText = I18n.ui("size.dialogTitle", lang: lang)
++        alert.informativeText = I18n.ui("size.dialogSubtitle", lang: lang)
++        alert.addButton(withTitle: I18n.ui("size.apply", lang: lang))
++        alert.addButton(withTitle: I18n.ui("dispatch.cancel", lang: lang))
++        let input = NSTextField(frame: NSRect(x: 0, y: 0, width: 160, height: 24))
++        input.stringValue = "\(currentSpriteWidthPx())"
++        input.placeholderString = "48 ~ 420"
++        alert.accessoryView = input
++        NSApp.activate(ignoringOtherApps: true)
++        alert.window.initialFirstResponder = input
++        if alert.runModal() == .alertFirstButtonReturn {
++            let digits = input.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "px", with: "", options: .caseInsensitive)
++            if let px = Int(digits) {
++                applySizePx(px)
++            }
++        }
++    }
++
      @objc func menuDockLeft() {
          dockSide = "left"; dockPeekOut = false
          dockIgnoreHoverUntil = Date().addingTimeInterval(0.7)
-@@ -1638,14 +1787,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1638,14 +2015,14 @@ final class PetController: NSObject, NSApplicationDelegate {
      }
  
      func showQuickDispatchWindow() {
@@ -507,7 +858,7 @@ index 9e3a539..2a22f48 100644
          alert.accessoryView = input
          NSApp.activate(ignoringOtherApps: true)
          if alert.runModal() == .alertFirstButtonReturn {
-@@ -1826,11 +1975,12 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1826,11 +2203,12 @@ final class PetController: NSObject, NSApplicationDelegate {
              let cid = (body["conversationId"] as? String) ?? "default"
              let st = ((body["state"] as? String) ?? "idle").lowercased()
              let msg = (body["message"] as? String) ?? ""
@@ -521,7 +872,22 @@ index 9e3a539..2a22f48 100644
              if cid != "default" { lastConvId = cid }
              activeConvId = cid
              if !title.isEmpty { activeTitle = title }
-@@ -1930,7 +2080,10 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1904,6 +2282,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+                 walkUntil = Date().addingTimeInterval(3.5)
+             case "scale":
+                 if let d = Double(val) { applyScale(d); saveConfig() }
++            case "sizepx":
++                if let px = Int(val) { applySizePx(px) }
++            case "moveto":
++                if let x = body["x"] as? Double, let y = body["y"] as? Double {
++                    callPetToPoint(NSPoint(x: x, y: y))
++                } else {
++                    callPetToCursor()
++                }
+             case "bubblemode":
+                 config.BubbleMode = val.isEmpty ? "always" : val; saveConfig()
+             case "bubblestyle":
+@@ -1930,7 +2316,10 @@ final class PetController: NSObject, NSApplicationDelegate {
              case "soundalert":
                  config.SoundAlert = (val.lowercased() == "true" || val == "1"); saveConfig()
              case "language":
@@ -533,7 +899,7 @@ index 9e3a539..2a22f48 100644
              case "agylocale":
                  config.AgyDetectedLocale = val.lowercased(); saveConfig()
              case "snaptoagy":
-@@ -1955,7 +2108,11 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1955,7 +2344,11 @@ final class PetController: NSObject, NSApplicationDelegate {
                  if let sk = body["skin"] as? String, packs[sk] != nil { config.Skin = sk }
                  if let sc = body["scale"] as? Double { applyScale(sc) }
                  if let bm = body["bubbleMode"] as? String { config.BubbleMode = bm }
@@ -546,7 +912,7 @@ index 9e3a539..2a22f48 100644
                  if let aw = body["autoWalk"] as? Bool { config.AutoWalk = aw }
                  if let ef = body["eyeFollow"] as? Bool { config.EyeFollow = ef }
                  if let tm = body["topmost"] as? Bool { config.Topmost = tm; window.level = tm ? .floating : .normal }
-@@ -1975,16 +2132,14 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -1975,16 +2368,14 @@ final class PetController: NSObject, NSApplicationDelegate {
  
      func healthSnapshot() -> [String: Any] {
          let lang = I18n.effectiveLanguage(config: config)
@@ -566,7 +932,15 @@ index 9e3a539..2a22f48 100644
                  "version": p.version
              ]
          }
-@@ -2088,8 +2243,8 @@ final class PetController: NSObject, NSApplicationDelegate {
+@@ -2000,6 +2391,7 @@ final class PetController: NSObject, NSApplicationDelegate {
+             "displayName": dn,
+             "visible": visible,
+             "scale": config.Scale,
++            "sizePx": currentSpriteWidthPx(),
+             "bubbleMode": config.BubbleMode,
+             "bubbleStyle": isDetailedStyle() ? "detailed" : "simple",
+             "pinnedConversationId": config.PinnedConversationId,
+@@ -2088,8 +2480,8 @@ final class PetController: NSObject, NSApplicationDelegate {
      func performSelfUpdate() {
          guard !isUpdatingSelf, let dlUrl = URL(string: availableUpdateZipUrl) else { return }
          isUpdatingSelf = true
